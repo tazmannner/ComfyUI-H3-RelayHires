@@ -1,6 +1,6 @@
 {
- "last_node_id": 69,
- "last_link_id": 123,
+ "last_node_id": 70,
+ "last_link_id": 129,
  "nodes": [
   {
    "id": 1,
@@ -117,8 +117,8 @@
      "name": "INT",
      "type": "INT",
      "links": [
-      110,
-      122
+      116,
+      128
      ]
     },
     {
@@ -166,8 +166,8 @@
      "name": "INT",
      "type": "INT",
      "links": [
-      111,
-      123
+      117,
+      129
      ]
     },
     {
@@ -205,8 +205,8 @@
      "type": "STRING",
      "links": [
       9,
-      78,
-      97
+      82,
+      103
      ]
     }
    ],
@@ -272,7 +272,7 @@
      "links": [
       7,
       28,
-      76
+      80
      ]
     }
    ],
@@ -306,8 +306,8 @@
      "type": "VAE",
      "links": [
       8,
-      70,
-      77
+      74,
+      81
      ]
     }
    ],
@@ -340,8 +340,8 @@
      "links": [
       46,
       54,
-      93,
-      108
+      98,
+      114
      ]
     }
    ],
@@ -374,8 +374,8 @@
      "type": "VAE",
      "links": [
       50,
-      72,
-      103
+      76,
+      109
      ]
     }
    ],
@@ -409,7 +409,7 @@
       22,
       24,
       29,
-      121
+      127
      ]
     }
    ],
@@ -449,8 +449,8 @@
      "links": [
       6,
       35,
-      81,
-      104
+      86,
+      110
      ]
     }
    ],
@@ -566,7 +566,7 @@
      "type": "CONDITIONING",
      "links": [
       13,
-      118
+      124
      ]
     },
     {
@@ -814,7 +814,7 @@
       21,
       49,
       53,
-      119
+      125
      ]
     },
     {
@@ -1536,9 +1536,9 @@
      "type": "AUDIO",
      "links": [
       52,
-      71,
-      100,
-      116
+      72,
+      106,
+      122
      ]
     }
    ],
@@ -1552,7 +1552,7 @@
    "id": 36,
    "type": "VHS_VideoCombine",
    "pos": [
-    8880,
+    9300,
     60
    ],
    "size": [
@@ -1560,7 +1560,7 @@
     392
    ],
    "flags": {},
-   "order": 21,
+   "order": 22,
    "mode": 0,
    "inputs": [
     {
@@ -1715,7 +1715,7 @@
      "type": "INT",
      "links": [
       59,
-      99
+      105
      ]
     },
     {
@@ -1822,7 +1822,7 @@
      "type": "IMAGE",
      "links": [
       68,
-      94
+      100
      ]
     }
    ],
@@ -1878,7 +1878,7 @@
      "links": [
       48,
       66,
-      98
+      104
      ]
     },
     {
@@ -1897,7 +1897,7 @@
      "name": "audio_hold_map",
      "type": "STRING",
      "links": [
-      101
+      107
      ]
     }
    ],
@@ -1992,16 +1992,17 @@
      "name": "regen_mask",
      "type": "MASK",
      "links": [
-      74
+      70
      ]
     },
     {
      "name": "atlas",
      "type": "H3_FACE_ATLAS",
      "links": [
-      86,
-      96,
-      109
+      71,
+      91,
+      102,
+      115
      ]
     },
     {
@@ -2013,14 +2014,14 @@
      "name": "width",
      "type": "INT",
      "links": [
-      79
+      83
      ]
     },
     {
      "name": "height",
      "type": "INT",
      "links": [
-      80
+      84
      ]
     },
     {
@@ -2050,9 +2051,96 @@
   },
   {
    "id": 44,
-   "type": "VAEEncode",
+   "type": "H3FaceAtlasCompact",
    "pos": [
     6780,
+    60
+   ],
+   "size": [
+    380,
+    236
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "canvas",
+     "type": "IMAGE",
+     "link": 69
+    },
+    {
+     "name": "regen_mask",
+     "type": "MASK",
+     "link": 70
+    },
+    {
+     "name": "atlas",
+     "type": "H3_FACE_ATLAS",
+     "link": 71
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 72
+    }
+   ],
+   "outputs": [
+    {
+     "name": "canvas",
+     "type": "IMAGE",
+     "links": [
+      73
+     ]
+    },
+    {
+     "name": "regen_mask",
+     "type": "MASK",
+     "links": [
+      78
+     ]
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": [
+      75
+     ]
+    },
+    {
+     "name": "compact",
+     "type": "H3_FACE_COMPACT",
+     "links": [
+      99
+     ]
+    },
+    {
+     "name": "length",
+     "type": "INT",
+     "links": [
+      85
+     ]
+    },
+    {
+     "name": "report",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "H3FaceAtlasCompact"
+   },
+   "widgets_values": [
+    17,
+    24.0
+   ],
+   "title": "SPEED: skip the frames that hold no small face (close-ups, empty shots); the redraw runs on the rest"
+  },
+  {
+   "id": 45,
+   "type": "VAEEncode",
+   "pos": [
+    7200,
     60
    ],
    "size": [
@@ -2060,18 +2148,18 @@
     132
    ],
    "flags": {},
-   "order": 16,
+   "order": 17,
    "mode": 0,
    "inputs": [
     {
      "name": "pixels",
      "type": "IMAGE",
-     "link": 69
+     "link": 73
     },
     {
      "name": "vae",
      "type": "VAE",
-     "link": 70
+     "link": 74
     }
    ],
    "outputs": [
@@ -2079,7 +2167,7 @@
      "name": "LATENT",
      "type": "LATENT",
      "links": [
-      73
+      77
      ]
     }
    ],
@@ -2089,29 +2177,29 @@
    "widgets_values": []
   },
   {
-   "id": 45,
+   "id": 46,
    "type": "VAEEncodeAudio",
    "pos": [
-    2580,
-    466
+    7200,
+    232
    ],
    "size": [
     380,
     132
    ],
    "flags": {},
-   "order": 6,
+   "order": 17,
    "mode": 0,
    "inputs": [
     {
      "name": "audio",
      "type": "AUDIO",
-     "link": 71
+     "link": 75
     },
     {
      "name": "vae",
      "type": "VAE",
-     "link": 72
+     "link": 76
     }
    ],
    "outputs": [
@@ -2119,7 +2207,7 @@
      "name": "LATENT",
      "type": "LATENT",
      "links": [
-      75
+      79
      ]
     }
    ],
@@ -2129,10 +2217,10 @@
    "widgets_values": []
   },
   {
-   "id": 46,
+   "id": 47,
    "type": "H3V2VInit",
    "pos": [
-    7200,
+    7620,
     60
    ],
    "size": [
@@ -2140,13 +2228,13 @@
     444
    ],
    "flags": {},
-   "order": 17,
+   "order": 18,
    "mode": 0,
    "inputs": [
     {
      "name": "samples",
      "type": "LATENT",
-     "link": 73
+     "link": 77
     },
     {
      "name": "oracle_samples",
@@ -2156,12 +2244,12 @@
     {
      "name": "mask",
      "type": "MASK",
-     "link": 74
+     "link": 78
     },
     {
      "name": "audio_latent",
      "type": "LATENT",
-     "link": 75
+     "link": 79
     }
    ],
    "outputs": [
@@ -2169,7 +2257,7 @@
      "name": "LATENT",
      "type": "LATENT",
      "links": [
-      91
+      96
      ]
     }
    ],
@@ -2191,34 +2279,34 @@
    "title": "V2V init: redraw only the face tiles, pass-1 audio pinned (lips stay in sync)"
   },
   {
-   "id": 47,
+   "id": 48,
    "type": "MiniMaxH3ImageToVideo",
    "pos": [
-    6780,
-    232
+    7200,
+    404
    ],
    "size": [
     380,
-    366
+    392
    ],
    "flags": {},
-   "order": 16,
+   "order": 17,
    "mode": 0,
    "inputs": [
     {
      "name": "clip",
      "type": "CLIP",
-     "link": 76
+     "link": 80
     },
     {
      "name": "vae",
      "type": "VAE",
-     "link": 77
+     "link": 81
     },
     {
      "name": "prompt",
      "type": "STRING",
-     "link": 78,
+     "link": 82,
      "widget": {
       "name": "prompt"
      }
@@ -2226,7 +2314,7 @@
     {
      "name": "width",
      "type": "INT",
-     "link": 79,
+     "link": 83,
      "widget": {
       "name": "width"
      }
@@ -2234,9 +2322,17 @@
     {
      "name": "height",
      "type": "INT",
-     "link": 80,
+     "link": 84,
      "widget": {
       "name": "height"
+     }
+    },
+    {
+     "name": "length",
+     "type": "INT",
+     "link": 85,
+     "widget": {
+      "name": "length"
      }
     },
     {
@@ -2255,7 +2351,7 @@
      "name": "positive",
      "type": "CONDITIONING",
      "links": [
-      85
+      90
      ]
     },
     {
@@ -2275,7 +2371,7 @@
    ]
   },
   {
-   "id": 48,
+   "id": 49,
    "type": "LoraLoaderModelOnly",
    "pos": [
     900,
@@ -2292,7 +2388,7 @@
     {
      "name": "model",
      "type": "MODEL",
-     "link": 81
+     "link": 86
     }
    ],
    "outputs": [
@@ -2300,7 +2396,7 @@
      "name": "MODEL",
      "type": "MODEL",
      "links": [
-      82
+      87
      ]
     }
    ],
@@ -2313,7 +2409,7 @@
    ]
   },
   {
-   "id": 49,
+   "id": 50,
    "type": "MiniMaxH3SigmaShift",
    "pos": [
     1320,
@@ -2330,7 +2426,7 @@
     {
      "name": "model",
      "type": "MODEL",
-     "link": 82
+     "link": 87
     }
    ],
    "outputs": [
@@ -2338,7 +2434,7 @@
      "name": "MODEL",
      "type": "MODEL",
      "links": [
-      83
+      88
      ]
     }
    ],
@@ -2351,7 +2447,7 @@
    ]
   },
   {
-   "id": 50,
+   "id": 51,
    "type": "FastDeropeWindowAttention",
    "pos": [
     1740,
@@ -2368,7 +2464,7 @@
     {
      "name": "model",
      "type": "MODEL",
-     "link": 83
+     "link": 88
     }
    ],
    "outputs": [
@@ -2376,7 +2472,7 @@
      "name": "MODEL",
      "type": "MODEL",
      "links": [
-      84
+      89
      ]
     }
    ],
@@ -2394,10 +2490,10 @@
    "title": "FACEDETAIL: window attention for the face redraw (about 30% faster, same faces)"
   },
   {
-   "id": 51,
+   "id": 52,
    "type": "BasicGuider",
    "pos": [
-    7200,
+    7620,
     544
    ],
    "size": [
@@ -2405,18 +2501,18 @@
     132
    ],
    "flags": {},
-   "order": 17,
+   "order": 18,
    "mode": 0,
    "inputs": [
     {
      "name": "model",
      "type": "MODEL",
-     "link": 84
+     "link": 89
     },
     {
      "name": "conditioning",
      "type": "CONDITIONING",
-     "link": 85
+     "link": 90
     }
    ],
    "outputs": [
@@ -2424,7 +2520,7 @@
      "name": "GUIDER",
      "type": "GUIDER",
      "links": [
-      88
+      93
      ]
     }
    ],
@@ -2434,7 +2530,7 @@
    "widgets_values": []
   },
   {
-   "id": 52,
+   "id": 53,
    "type": "RandomNoise",
    "pos": [
     60,
@@ -2453,7 +2549,7 @@
      "name": "NOISE",
      "type": "NOISE",
      "links": [
-      87
+      92
      ]
     }
    ],
@@ -2466,7 +2562,7 @@
    ]
   },
   {
-   "id": 53,
+   "id": 54,
    "type": "KSamplerSelect",
    "pos": [
     60,
@@ -2485,7 +2581,7 @@
      "name": "SAMPLER",
      "type": "SAMPLER",
      "links": [
-      89
+      94
      ]
     }
    ],
@@ -2497,11 +2593,11 @@
    ]
   },
   {
-   "id": 54,
+   "id": 55,
    "type": "H3FaceAtlasSigmas",
    "pos": [
     6780,
-    638
+    336
    ],
    "size": [
     380,
@@ -2514,7 +2610,7 @@
     {
      "name": "atlas",
      "type": "H3_FACE_ATLAS",
-     "link": 86
+     "link": 91
     }
    ],
    "outputs": [
@@ -2522,7 +2618,7 @@
      "name": "sigmas",
      "type": "SIGMAS",
      "links": [
-      90
+      95
      ]
     },
     {
@@ -2549,10 +2645,10 @@
    "title": "redraw depth from face size (tiny faces redraw deeper)"
   },
   {
-   "id": 55,
+   "id": 56,
    "type": "SamplerCustomAdvanced",
    "pos": [
-    7620,
+    8040,
     60
    ],
    "size": [
@@ -2560,33 +2656,33 @@
     210
    ],
    "flags": {},
-   "order": 18,
+   "order": 19,
    "mode": 0,
    "inputs": [
     {
      "name": "noise",
      "type": "NOISE",
-     "link": 87
+     "link": 92
     },
     {
      "name": "guider",
      "type": "GUIDER",
-     "link": 88
+     "link": 93
     },
     {
      "name": "sampler",
      "type": "SAMPLER",
-     "link": 89
+     "link": 94
     },
     {
      "name": "sigmas",
      "type": "SIGMAS",
-     "link": 90
+     "link": 95
     },
     {
      "name": "latent_image",
      "type": "LATENT",
-     "link": 91
+     "link": 96
     }
    ],
    "outputs": [
@@ -2594,7 +2690,7 @@
      "name": "output",
      "type": "LATENT",
      "links": [
-      92
+      97
      ]
     },
     {
@@ -2610,29 +2706,34 @@
    "title": "FACE PASS (DMAD turbo, 4 steps)"
   },
   {
-   "id": 56,
-   "type": "VAEDecode",
+   "id": 57,
+   "type": "H3FaceAtlasDecode",
    "pos": [
-    8040,
+    8460,
     60
    ],
    "size": [
     380,
-    132
+    158
    ],
    "flags": {},
-   "order": 19,
+   "order": 20,
    "mode": 0,
    "inputs": [
     {
      "name": "samples",
      "type": "LATENT",
-     "link": 92
+     "link": 97
     },
     {
      "name": "vae",
      "type": "VAE",
-     "link": 93
+     "link": 98
+    },
+    {
+     "name": "compact",
+     "type": "H3_FACE_COMPACT",
+     "link": 99
     }
    ],
    "outputs": [
@@ -2640,21 +2741,22 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      95,
-      113
+      101,
+      119
      ]
     }
    ],
    "properties": {
-    "Node name for S&R": "VAEDecode"
+    "Node name for S&R": "H3FaceAtlasDecode"
    },
-   "widgets_values": []
+   "widgets_values": [],
+   "title": "decode + put the redrawn frames back at their place in the clip"
   },
   {
-   "id": 57,
+   "id": 58,
    "type": "H3FaceAtlasStitch",
    "pos": [
-    8460,
+    8880,
     60
    ],
    "size": [
@@ -2662,23 +2764,23 @@
     314
    ],
    "flags": {},
-   "order": 20,
+   "order": 21,
    "mode": 0,
    "inputs": [
     {
      "name": "images",
      "type": "IMAGE",
-     "link": 94
+     "link": 100
     },
     {
      "name": "refined",
      "type": "IMAGE",
-     "link": 95
+     "link": 101
     },
     {
      "name": "atlas",
      "type": "H3_FACE_ATLAS",
-     "link": 96
+     "link": 102
     }
    ],
    "outputs": [
@@ -2687,7 +2789,7 @@
      "type": "IMAGE",
      "links": [
       51,
-      120
+      126
      ]
     }
    ],
@@ -2705,7 +2807,7 @@
    "title": "STITCH: faces back into the frames"
   },
   {
-   "id": 58,
+   "id": 59,
    "type": "FastDeropeRetimePrompt",
    "pos": [
     3420,
@@ -2722,7 +2824,7 @@
     {
      "name": "prompt",
      "type": "STRING",
-     "link": 97,
+     "link": 103,
      "widget": {
       "name": "prompt"
      }
@@ -2730,12 +2832,12 @@
     {
      "name": "seg_map",
      "type": "STRING",
-     "link": 98
+     "link": 104
     },
     {
      "name": "segment_start",
      "type": "INT",
-     "link": 99
+     "link": 105
     }
    ],
    "outputs": [
@@ -2761,7 +2863,7 @@
    ]
   },
   {
-   "id": 59,
+   "id": 60,
    "type": "H3AudioSmear",
    "pos": [
     3420,
@@ -2778,12 +2880,12 @@
     {
      "name": "audio",
      "type": "AUDIO",
-     "link": 100
+     "link": 106
     },
     {
      "name": "hold_map",
      "type": "STRING",
-     "link": 101,
+     "link": 107,
      "widget": {
       "name": "hold_map"
      }
@@ -2794,7 +2896,7 @@
      "name": "AUDIO",
      "type": "AUDIO",
      "links": [
-      102
+      108
      ]
     }
    ],
@@ -2807,7 +2909,7 @@
    ]
   },
   {
-   "id": 60,
+   "id": 61,
    "type": "VAEEncodeAudio",
    "pos": [
     3840,
@@ -2824,12 +2926,12 @@
     {
      "name": "audio",
      "type": "AUDIO",
-     "link": 102
+     "link": 108
     },
     {
      "name": "vae",
      "type": "VAE",
-     "link": 103
+     "link": 109
     }
    ],
    "outputs": [
@@ -2847,7 +2949,7 @@
    "widgets_values": []
   },
   {
-   "id": 61,
+   "id": 62,
    "type": "LoraLoaderModelOnly",
    "pos": [
     900,
@@ -2864,7 +2966,7 @@
     {
      "name": "model",
      "type": "MODEL",
-     "link": 104
+     "link": 110
     }
    ],
    "outputs": [
@@ -2872,7 +2974,7 @@
      "name": "MODEL",
      "type": "MODEL",
      "links": [
-      105
+      111
      ]
     }
    ],
@@ -2886,7 +2988,7 @@
    "title": "RELAY: DMAD turbo 0.8 (the take is already fixed)"
   },
   {
-   "id": 62,
+   "id": 63,
    "type": "MiniMaxH3SigmaShift",
    "pos": [
     1320,
@@ -2903,7 +3005,7 @@
     {
      "name": "model",
      "type": "MODEL",
-     "link": 105
+     "link": 111
     }
    ],
    "outputs": [
@@ -2911,7 +3013,7 @@
      "name": "MODEL",
      "type": "MODEL",
      "links": [
-      117
+      123
      ]
     }
    ],
@@ -2925,10 +3027,10 @@
    "title": "RELAY: shift for the detail pass"
   },
   {
-   "id": 63,
+   "id": 64,
    "type": "LTXVSeparateAVLatent",
    "pos": [
-    9300,
+    9720,
     60
    ],
    "size": [
@@ -2936,13 +3038,13 @@
     106
    ],
    "flags": {},
-   "order": 22,
+   "order": 23,
    "mode": 0,
    "inputs": [
     {
      "name": "av_latent",
      "type": "LATENT",
-     "link": 106
+     "link": 112
     }
    ],
    "outputs": [
@@ -2950,7 +3052,7 @@
      "name": "video_latent",
      "type": "LATENT",
      "links": [
-      107
+      113
      ]
     },
     {
@@ -2966,10 +3068,10 @@
    "title": "HIRES: split video / audio"
   },
   {
-   "id": 64,
+   "id": 65,
    "type": "VAEDecode",
    "pos": [
-    9720,
+    10140,
     60
    ],
    "size": [
@@ -2977,18 +3079,18 @@
     132
    ],
    "flags": {},
-   "order": 23,
+   "order": 24,
    "mode": 0,
    "inputs": [
     {
      "name": "samples",
      "type": "LATENT",
-     "link": 107
+     "link": 113
     },
     {
      "name": "vae",
      "type": "VAE",
-     "link": 108
+     "link": 114
     }
    ],
    "outputs": [
@@ -2996,7 +3098,7 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      112
+      118
      ]
     }
    ],
@@ -3007,11 +3109,11 @@
    "title": "RELAY: decode 1920x1088 (int8 VAE)"
   },
   {
-   "id": 65,
+   "id": 66,
    "type": "H3FaceAtlasRescale",
    "pos": [
     6780,
-    914
+    612
    ],
    "size": [
     380,
@@ -3024,12 +3126,12 @@
     {
      "name": "atlas",
      "type": "H3_FACE_ATLAS",
-     "link": 109
+     "link": 115
     },
     {
      "name": "width",
      "type": "INT",
-     "link": 110,
+     "link": 116,
      "widget": {
       "name": "width"
      }
@@ -3037,7 +3139,7 @@
     {
      "name": "height",
      "type": "INT",
-     "link": 111,
+     "link": 117,
      "widget": {
       "name": "height"
      }
@@ -3048,7 +3150,7 @@
      "name": "H3_FACE_ATLAS",
      "type": "H3_FACE_ATLAS",
      "links": [
-      114
+      120
      ]
     }
    ],
@@ -3062,10 +3164,10 @@
    "title": "RELAY: FaceDetail atlas scaled to the hires size"
   },
   {
-   "id": 66,
+   "id": 67,
    "type": "H3FaceAtlasStitchChunked",
    "pos": [
-    10140,
+    10560,
     60
    ],
    "size": [
@@ -3073,23 +3175,23 @@
     314
    ],
    "flags": {},
-   "order": 24,
+   "order": 25,
    "mode": 0,
    "inputs": [
     {
      "name": "images",
      "type": "IMAGE",
-     "link": 112
+     "link": 118
     },
     {
      "name": "refined",
      "type": "IMAGE",
-     "link": 113
+     "link": 119
     },
     {
      "name": "atlas",
      "type": "H3_FACE_ATLAS",
-     "link": 114
+     "link": 120
     }
    ],
    "outputs": [
@@ -3097,7 +3199,7 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      115
+      121
      ]
     }
    ],
@@ -3115,10 +3217,10 @@
    "title": "RELAY: FaceDetail's face tiles stitched onto the 1920 frames (the final keeps the preview's faces)"
   },
   {
-   "id": 67,
+   "id": 68,
    "type": "VHS_VideoCombine",
    "pos": [
-    10560,
+    10980,
     60
    ],
    "size": [
@@ -3126,18 +3228,18 @@
     392
    ],
    "flags": {},
-   "order": 25,
+   "order": 26,
    "mode": 0,
    "inputs": [
     {
      "name": "images",
      "type": "IMAGE",
-     "link": 115
+     "link": 121
     },
     {
      "name": "audio",
      "type": "AUDIO",
-     "link": 116
+     "link": 122
     },
     {
      "name": "meta_batch",
@@ -3180,10 +3282,10 @@
    "title": "Final: 1920x1088"
   },
   {
-   "id": 68,
+   "id": 69,
    "type": "H3RelayHires",
    "pos": [
-    8880,
+    9300,
     492
    ],
    "size": [
@@ -3191,38 +3293,38 @@
     574
    ],
    "flags": {},
-   "order": 21,
+   "order": 22,
    "mode": 0,
    "inputs": [
     {
      "name": "model",
      "type": "MODEL",
-     "link": 117
+     "link": 123
     },
     {
      "name": "positive",
      "type": "CONDITIONING",
-     "link": 118
+     "link": 124
     },
     {
      "name": "latent",
      "type": "LATENT",
-     "link": 119
+     "link": 125
     },
     {
      "name": "images",
      "type": "IMAGE",
-     "link": 120
+     "link": 126
     },
     {
      "name": "vae",
      "type": "VAE",
-     "link": 121
+     "link": 127
     },
     {
      "name": "width",
      "type": "INT",
-     "link": 122,
+     "link": 128,
      "widget": {
       "name": "width"
      }
@@ -3230,7 +3332,7 @@
     {
      "name": "height",
      "type": "INT",
-     "link": 123,
+     "link": 129,
      "widget": {
       "name": "height"
      }
@@ -3251,7 +3353,7 @@
      "name": "latent",
      "type": "LATENT",
      "links": [
-      106
+      112
      ]
     },
     {
@@ -3278,7 +3380,7 @@
    "title": "H3 RELAY HIRES: AnimeSR -> 1 DMAD step at sigma 0.60 at 1920, audio pinned; window 4 + anchors every 8 (about half the time of dense; 0 = dense)"
   },
   {
-   "id": 69,
+   "id": 70,
    "type": "Note",
    "pos": [
     -560,
@@ -3295,7 +3397,7 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "RELAY HIRES, example 7 of 8: example 3 with the H3 Fast Tail Sampler for pass 1.\n\nPass 1 runs the H3 Fast Tail Sampler instead of KSamplerSelect euler: the 12 euler steps where H3 decides the take (sigma >= 0.79) exactly as before, then 4 2nd-order steps for the smooth tail instead of 8. Pass 1 is ~20% faster with the same take, detail and soundtrack (the audio comes out ~0.5 dB louder, closer to a fully converged finish). De-rope, FaceDetail and the relay keep their own samplers. Keep BasicScheduler beta57 20.\n\nSmall faces in wide shots get only a few 32 px DiT tokens and come out mushy. FaceDetail finds them (anime face detector, CPU), magnifies each into a tile of one canvas and redraws them in one H3 pass at 0.5 MP; faces already big are left alone. After the relay, the same face tiles are stitched onto the 1920 frames, so the final keeps the faces you approved in the preview.\n\nSet the pass-1 size, hires scale and prompt in the blue SETTINGS group. Needs: ComfyUI-H3-FaceDetail, ComfyUI-H3-FastDerope, ComfyUI-H3-RelayHires, ComfyUI-H3-ResCascade, ComfyUI-MAINodes, ComfyUI-VideoHelperSuite, comfyui_essentials. Models: MiniMax H3 (int8 DiT, text encoder, fp16 + int8 video VAEs, audio VAE), taeh3, the DMAD 4-step turbo LoRA, FaceDetail's anime face detector (see its README).\n\nTested: 167 s end to end on an RTX 5090 (5 s clip, 124 frames)."
+    "RELAY HIRES, example 7 of 8: example 3 with the H3 Fast Tail Sampler for pass 1.\n\nPass 1 runs the H3 Fast Tail Sampler instead of KSamplerSelect euler: the 12 euler steps where H3 decides the take (sigma >= 0.79) exactly as before, then 4 2nd-order steps for the smooth tail instead of 8. Pass 1 is ~20% faster with the same take, detail and soundtrack (the audio comes out ~0.5 dB louder, closer to a fully converged finish). De-rope, FaceDetail and the relay keep their own samplers. Keep BasicScheduler beta57 20.\n\nSmall faces in wide shots get only a few 32 px DiT tokens and come out mushy. FaceDetail finds them (anime face detector, CPU), magnifies each into a tile of one canvas and redraws them in one H3 pass at 0.5 MP; faces already big are left alone. After the relay, the same face tiles are stitched onto the 1920 frames, so the final keeps the faces you approved in the preview.\n\nSet the pass-1 size, hires scale and prompt in the blue SETTINGS group. Needs: ComfyUI-H3-FaceDetail, ComfyUI-H3-FastDerope, ComfyUI-H3-RelayHires, ComfyUI-H3-ResCascade, ComfyUI-MAINodes, ComfyUI-VideoHelperSuite, comfyui_essentials. Models: MiniMax H3 (int8 DiT, text encoder, fp16 + int8 video VAEs, audio VAE), taeh3, the DMAD 4-step turbo LoRA, FaceDetail's anime face detector (see its README).\n\nTested: 171 s end to end on an RTX 5090 (5 s clip, 124 frames)."
    ]
   }
  ],
@@ -3510,7 +3612,7 @@
   ],
   [
    27,
-   60,
+   61,
    0,
    24,
    3,
@@ -3534,7 +3636,7 @@
   ],
   [
    30,
-   58,
+   59,
    0,
    25,
    2,
@@ -3702,7 +3804,7 @@
   ],
   [
    51,
-   57,
+   58,
    0,
    36,
    0,
@@ -3854,110 +3956,142 @@
   ],
   [
    70,
-   8,
-   0,
+   43,
+   1,
    44,
    1,
-   "VAE"
+   "MASK"
   ],
   [
    71,
-   35,
-   0,
-   45,
-   0,
-   "AUDIO"
+   43,
+   2,
+   44,
+   2,
+   "H3_FACE_ATLAS"
   ],
   [
    72,
-   10,
+   35,
    0,
-   45,
-   1,
-   "VAE"
+   44,
+   3,
+   "AUDIO"
   ],
   [
    73,
    44,
    0,
+   45,
+   0,
+   "IMAGE"
+  ],
+  [
+   74,
+   8,
+   0,
+   45,
+   1,
+   "VAE"
+  ],
+  [
+   75,
+   44,
+   2,
    46,
+   0,
+   "AUDIO"
+  ],
+  [
+   76,
+   10,
+   0,
+   46,
+   1,
+   "VAE"
+  ],
+  [
+   77,
+   45,
+   0,
+   47,
    0,
    "LATENT"
   ],
   [
-   74,
-   43,
+   78,
+   44,
    1,
-   46,
+   47,
    2,
    "MASK"
   ],
   [
-   75,
-   45,
-   0,
+   79,
    46,
+   0,
+   47,
    3,
    "LATENT"
   ],
   [
-   76,
+   80,
    7,
    0,
-   47,
+   48,
    0,
    "CLIP"
   ],
   [
-   77,
+   81,
    8,
    0,
-   47,
+   48,
    1,
    "VAE"
   ],
   [
-   78,
+   82,
    5,
    0,
-   47,
+   48,
    2,
    "STRING"
   ],
   [
-   79,
+   83,
    43,
    4,
-   47,
+   48,
    3,
    "INT"
   ],
   [
-   80,
+   84,
    43,
    5,
-   47,
+   48,
    4,
    "INT"
   ],
   [
-   81,
+   85,
+   44,
+   4,
+   48,
+   5,
+   "INT"
+  ],
+  [
+   86,
    12,
    0,
-   48,
-   0,
-   "MODEL"
-  ],
-  [
-   82,
-   48,
-   0,
    49,
    0,
    "MODEL"
   ],
   [
-   83,
+   87,
    49,
    0,
    50,
@@ -3965,7 +4099,7 @@
    "MODEL"
   ],
   [
-   84,
+   88,
    50,
    0,
    51,
@@ -3973,314 +4107,330 @@
    "MODEL"
   ],
   [
-   85,
-   47,
-   0,
+   89,
    51,
+   0,
+   52,
+   0,
+   "MODEL"
+  ],
+  [
+   90,
+   48,
+   0,
+   52,
    1,
    "CONDITIONING"
   ],
   [
-   86,
+   91,
    43,
    2,
-   54,
+   55,
    0,
    "H3_FACE_ATLAS"
   ],
   [
-   87,
-   52,
+   92,
+   53,
    0,
-   55,
+   56,
    0,
    "NOISE"
   ],
   [
-   88,
-   51,
+   93,
+   52,
    0,
-   55,
+   56,
    1,
    "GUIDER"
   ],
   [
-   89,
-   53,
+   94,
+   54,
    0,
-   55,
+   56,
    2,
    "SAMPLER"
   ],
   [
-   90,
-   54,
-   0,
+   95,
    55,
+   0,
+   56,
    3,
    "SIGMAS"
   ],
   [
-   91,
-   46,
+   96,
+   47,
    0,
-   55,
+   56,
    4,
    "LATENT"
-  ],
-  [
-   92,
-   55,
-   0,
-   56,
-   0,
-   "LATENT"
-  ],
-  [
-   93,
-   9,
-   0,
-   56,
-   1,
-   "VAE"
-  ],
-  [
-   94,
-   40,
-   0,
-   57,
-   0,
-   "IMAGE"
-  ],
-  [
-   95,
-   56,
-   0,
-   57,
-   1,
-   "IMAGE"
-  ],
-  [
-   96,
-   43,
-   2,
-   57,
-   2,
-   "H3_FACE_ATLAS"
   ],
   [
    97,
-   5,
+   56,
    0,
-   58,
+   57,
    0,
-   "STRING"
+   "LATENT"
   ],
   [
    98,
-   41,
+   9,
+   0,
+   57,
    1,
-   58,
-   1,
-   "STRING"
+   "VAE"
   ],
   [
    99,
-   38,
+   44,
    3,
-   58,
+   57,
    2,
-   "INT"
+   "H3_FACE_COMPACT"
   ],
   [
    100,
-   35,
+   40,
    0,
-   59,
+   58,
    0,
-   "AUDIO"
+   "IMAGE"
   ],
   [
    101,
+   57,
+   0,
+   58,
+   1,
+   "IMAGE"
+  ],
+  [
+   102,
+   43,
+   2,
+   58,
+   2,
+   "H3_FACE_ATLAS"
+  ],
+  [
+   103,
+   5,
+   0,
+   59,
+   0,
+   "STRING"
+  ],
+  [
+   104,
    41,
-   4,
+   1,
    59,
    1,
    "STRING"
   ],
   [
-   102,
-   59,
-   0,
-   60,
-   0,
-   "AUDIO"
-  ],
-  [
-   103,
-   10,
-   0,
-   60,
-   1,
-   "VAE"
-  ],
-  [
-   104,
-   12,
-   0,
-   61,
-   0,
-   "MODEL"
-  ],
-  [
    105,
-   61,
-   0,
-   62,
-   0,
-   "MODEL"
+   38,
+   3,
+   59,
+   2,
+   "INT"
   ],
   [
    106,
-   68,
+   35,
    0,
-   63,
+   60,
    0,
-   "LATENT"
+   "AUDIO"
   ],
   [
    107,
-   63,
-   0,
-   64,
-   0,
-   "LATENT"
+   41,
+   4,
+   60,
+   1,
+   "STRING"
   ],
   [
    108,
-   9,
+   60,
    0,
-   64,
+   61,
+   0,
+   "AUDIO"
+  ],
+  [
+   109,
+   10,
+   0,
+   61,
    1,
    "VAE"
   ],
   [
-   109,
-   43,
-   2,
-   65,
-   0,
-   "H3_FACE_ATLAS"
-  ],
-  [
    110,
-   3,
+   12,
    0,
-   65,
-   1,
-   "INT"
-  ],
-  [
-   111,
-   4,
-   0,
-   65,
-   2,
-   "INT"
-  ],
-  [
-   112,
-   64,
-   0,
-   66,
-   0,
-   "IMAGE"
-  ],
-  [
-   113,
-   56,
-   0,
-   66,
-   1,
-   "IMAGE"
-  ],
-  [
-   114,
-   65,
-   0,
-   66,
-   2,
-   "H3_FACE_ATLAS"
-  ],
-  [
-   115,
-   66,
-   0,
-   67,
-   0,
-   "IMAGE"
-  ],
-  [
-   116,
-   35,
-   0,
-   67,
-   1,
-   "AUDIO"
-  ],
-  [
-   117,
    62,
-   0,
-   68,
    0,
    "MODEL"
   ],
   [
+   111,
+   62,
+   0,
+   63,
+   0,
+   "MODEL"
+  ],
+  [
+   112,
+   69,
+   0,
+   64,
+   0,
+   "LATENT"
+  ],
+  [
+   113,
+   64,
+   0,
+   65,
+   0,
+   "LATENT"
+  ],
+  [
+   114,
+   9,
+   0,
+   65,
+   1,
+   "VAE"
+  ],
+  [
+   115,
+   43,
+   2,
+   66,
+   0,
+   "H3_FACE_ATLAS"
+  ],
+  [
+   116,
+   3,
+   0,
+   66,
+   1,
+   "INT"
+  ],
+  [
+   117,
+   4,
+   0,
+   66,
+   2,
+   "INT"
+  ],
+  [
    118,
-   14,
+   65,
+   0,
+   67,
+   0,
+   "IMAGE"
+  ],
+  [
+   119,
+   57,
+   0,
+   67,
+   1,
+   "IMAGE"
+  ],
+  [
+   120,
+   66,
+   0,
+   67,
+   2,
+   "H3_FACE_ATLAS"
+  ],
+  [
+   121,
+   67,
    0,
    68,
+   0,
+   "IMAGE"
+  ],
+  [
+   122,
+   35,
+   0,
+   68,
+   1,
+   "AUDIO"
+  ],
+  [
+   123,
+   63,
+   0,
+   69,
+   0,
+   "MODEL"
+  ],
+  [
+   124,
+   14,
+   0,
+   69,
    1,
    "CONDITIONING"
   ],
   [
-   119,
+   125,
    20,
    0,
-   68,
+   69,
    2,
    "LATENT"
   ],
   [
-   120,
-   57,
+   126,
+   58,
    0,
-   68,
+   69,
    3,
    "IMAGE"
   ],
   [
-   121,
+   127,
    11,
    0,
-   68,
+   69,
    4,
    "VAE"
   ],
   [
-   122,
+   128,
    3,
    0,
-   68,
+   69,
    5,
    "INT"
   ],
   [
-   123,
+   129,
    4,
    0,
-   68,
+   69,
    6,
    "INT"
   ]
