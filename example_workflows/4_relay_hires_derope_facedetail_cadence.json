@@ -1,6 +1,6 @@
 {
- "last_node_id": 69,
- "last_link_id": 126,
+ "last_node_id": 70,
+ "last_link_id": 127,
  "nodes": [
   {
    "id": 1,
@@ -117,8 +117,8 @@
      "name": "INT",
      "type": "INT",
      "links": [
-      110,
-      125
+      111,
+      126
      ]
     },
     {
@@ -166,8 +166,8 @@
      "name": "INT",
      "type": "INT",
      "links": [
-      111,
-      126
+      112,
+      127
      ]
     },
     {
@@ -206,7 +206,7 @@
      "links": [
       9,
       79,
-      97
+      98
      ]
     }
    ],
@@ -340,8 +340,8 @@
      "links": [
       46,
       55,
-      93,
-      108
+      94,
+      109
      ]
     }
    ],
@@ -375,7 +375,7 @@
      "links": [
       50,
       73,
-      103
+      104
      ]
     }
    ],
@@ -409,7 +409,7 @@
       22,
       24,
       29,
-      124
+      125
      ]
     }
    ],
@@ -450,7 +450,7 @@
       6,
       35,
       82,
-      104
+      105
      ]
     }
    ],
@@ -566,7 +566,7 @@
      "type": "CONDITIONING",
      "links": [
       13,
-      121
+      122
      ]
     },
     {
@@ -781,7 +781,7 @@
       21,
       49,
       54,
-      122
+      123
      ]
     },
     {
@@ -1293,9 +1293,9 @@
     "Node name for S&R": "ManualSigmas"
    },
    "widgets_values": [
-    "0.8, 0.6, 0.4, 0.2, 0.0"
+    "0.8, 0.4, 0.0"
    ],
-   "title": "PASS 2 (De-rope): 4 DMAD steps from 0.8 - keeps pass 1's framing and poses"
+   "title": "PASS 2 (De-rope): 2 DMAD steps from 0.8 - keeps pass 1's framing and poses (same drawings as 4 steps, half the time)"
   },
   {
    "id": 30,
@@ -1504,8 +1504,8 @@
      "links": [
       53,
       72,
-      100,
-      119
+      101,
+      120
      ]
     }
    ],
@@ -1547,7 +1547,7 @@
      "type": "IMAGE",
      "links": [
       52,
-      115
+      116
      ]
     },
     {
@@ -1742,7 +1742,7 @@
      "type": "INT",
      "links": [
       60,
-      99
+      100
      ]
     },
     {
@@ -1821,7 +1821,7 @@
    ],
    "size": [
     380,
-    236
+    262
    ],
    "flags": {},
    "order": 14,
@@ -1849,7 +1849,7 @@
      "type": "IMAGE",
      "links": [
       69,
-      94
+      95
      ]
     }
    ],
@@ -1859,7 +1859,8 @@
    "widgets_values": [
     6,
     true,
-    0.03
+    0.03,
+    true
    ],
    "title": "FAST DE-ROPE: the redrawn burst spliced into pass 1"
   },
@@ -1904,7 +1905,7 @@
      "links": [
       48,
       67,
-      98
+      99
      ]
     },
     {
@@ -1923,7 +1924,7 @@
      "name": "audio_hold_map",
      "type": "STRING",
      "links": [
-      101
+      102
      ]
     }
    ],
@@ -1994,7 +1995,7 @@
    ],
    "size": [
     380,
-    392
+    418
    ],
    "flags": {},
    "order": 15,
@@ -2025,9 +2026,9 @@
      "name": "atlas",
      "type": "H3_FACE_ATLAS",
      "links": [
-      86,
-      96,
-      109
+      87,
+      97,
+      110
      ]
     },
     {
@@ -2069,7 +2070,8 @@
     0.5,
     0.0,
     0.0,
-    0.0
+    0.0,
+    false
    ],
    "title": "FACE ATLAS: every small face magnified into one canvas (+ pinned frame context)"
   },
@@ -2194,7 +2196,7 @@
      "name": "LATENT",
      "type": "LATENT",
      "links": [
-      91
+      92
      ]
     }
    ],
@@ -2280,7 +2282,7 @@
      "name": "positive",
      "type": "CONDITIONING",
      "links": [
-      85
+      86
      ]
     },
     {
@@ -2377,6 +2379,49 @@
   },
   {
    "id": 50,
+   "type": "FastDeropeWindowAttention",
+   "pos": [
+    1740,
+    612
+   ],
+   "size": [
+    380,
+    262
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 84
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      85
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FastDeropeWindowAttention"
+   },
+   "widgets_values": [
+    4,
+    4,
+    8,
+    24,
+    0.0,
+    1.0
+   ],
+   "title": "FACEDETAIL: window attention for the face redraw (about 30% faster, same faces)"
+  },
+  {
+   "id": 51,
    "type": "BasicGuider",
    "pos": [
     7200,
@@ -2393,12 +2438,12 @@
     {
      "name": "model",
      "type": "MODEL",
-     "link": 84
+     "link": 85
     },
     {
      "name": "conditioning",
      "type": "CONDITIONING",
-     "link": 85
+     "link": 86
     }
    ],
    "outputs": [
@@ -2406,7 +2451,7 @@
      "name": "GUIDER",
      "type": "GUIDER",
      "links": [
-      88
+      89
      ]
     }
    ],
@@ -2416,7 +2461,7 @@
    "widgets_values": []
   },
   {
-   "id": 51,
+   "id": 52,
    "type": "RandomNoise",
    "pos": [
     60,
@@ -2435,7 +2480,7 @@
      "name": "NOISE",
      "type": "NOISE",
      "links": [
-      87
+      88
      ]
     }
    ],
@@ -2448,7 +2493,7 @@
    ]
   },
   {
-   "id": 52,
+   "id": 53,
    "type": "KSamplerSelect",
    "pos": [
     60,
@@ -2467,7 +2512,7 @@
      "name": "SAMPLER",
      "type": "SAMPLER",
      "links": [
-      89
+      90
      ]
     }
    ],
@@ -2479,7 +2524,7 @@
    ]
   },
   {
-   "id": 53,
+   "id": 54,
    "type": "H3FaceAtlasSigmas",
    "pos": [
     6780,
@@ -2496,7 +2541,7 @@
     {
      "name": "atlas",
      "type": "H3_FACE_ATLAS",
-     "link": 86
+     "link": 87
     }
    ],
    "outputs": [
@@ -2504,7 +2549,7 @@
      "name": "sigmas",
      "type": "SIGMAS",
      "links": [
-      90
+      91
      ]
     },
     {
@@ -2531,7 +2576,7 @@
    "title": "redraw depth from face size (tiny faces redraw deeper)"
   },
   {
-   "id": 54,
+   "id": 55,
    "type": "SamplerCustomAdvanced",
    "pos": [
     7620,
@@ -2548,27 +2593,27 @@
     {
      "name": "noise",
      "type": "NOISE",
-     "link": 87
+     "link": 88
     },
     {
      "name": "guider",
      "type": "GUIDER",
-     "link": 88
+     "link": 89
     },
     {
      "name": "sampler",
      "type": "SAMPLER",
-     "link": 89
+     "link": 90
     },
     {
      "name": "sigmas",
      "type": "SIGMAS",
-     "link": 90
+     "link": 91
     },
     {
      "name": "latent_image",
      "type": "LATENT",
-     "link": 91
+     "link": 92
     }
    ],
    "outputs": [
@@ -2576,7 +2621,7 @@
      "name": "output",
      "type": "LATENT",
      "links": [
-      92
+      93
      ]
     },
     {
@@ -2592,7 +2637,7 @@
    "title": "FACE PASS (DMAD turbo, 4 steps)"
   },
   {
-   "id": 55,
+   "id": 56,
    "type": "VAEDecode",
    "pos": [
     8040,
@@ -2609,12 +2654,12 @@
     {
      "name": "samples",
      "type": "LATENT",
-     "link": 92
+     "link": 93
     },
     {
      "name": "vae",
      "type": "VAE",
-     "link": 93
+     "link": 94
     }
    ],
    "outputs": [
@@ -2622,8 +2667,8 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      95,
-      113
+      96,
+      114
      ]
     }
    ],
@@ -2633,7 +2678,7 @@
    "widgets_values": []
   },
   {
-   "id": 56,
+   "id": 57,
    "type": "H3FaceAtlasStitch",
    "pos": [
     8460,
@@ -2650,17 +2695,17 @@
     {
      "name": "images",
      "type": "IMAGE",
-     "link": 94
+     "link": 95
     },
     {
      "name": "refined",
      "type": "IMAGE",
-     "link": 95
+     "link": 96
     },
     {
      "name": "atlas",
      "type": "H3_FACE_ATLAS",
-     "link": 96
+     "link": 97
     }
    ],
    "outputs": [
@@ -2669,8 +2714,8 @@
      "type": "IMAGE",
      "links": [
       51,
-      117,
-      123
+      118,
+      124
      ]
     }
    ],
@@ -2688,7 +2733,7 @@
    "title": "STITCH: faces back into the frames"
   },
   {
-   "id": 57,
+   "id": 58,
    "type": "FastDeropeRetimePrompt",
    "pos": [
     3420,
@@ -2705,7 +2750,7 @@
     {
      "name": "prompt",
      "type": "STRING",
-     "link": 97,
+     "link": 98,
      "widget": {
       "name": "prompt"
      }
@@ -2713,12 +2758,12 @@
     {
      "name": "seg_map",
      "type": "STRING",
-     "link": 98
+     "link": 99
     },
     {
      "name": "segment_start",
      "type": "INT",
-     "link": 99
+     "link": 100
     }
    ],
    "outputs": [
@@ -2744,7 +2789,7 @@
    ]
   },
   {
-   "id": 58,
+   "id": 59,
    "type": "H3AudioSmear",
    "pos": [
     3420,
@@ -2761,12 +2806,12 @@
     {
      "name": "audio",
      "type": "AUDIO",
-     "link": 100
+     "link": 101
     },
     {
      "name": "hold_map",
      "type": "STRING",
-     "link": 101,
+     "link": 102,
      "widget": {
       "name": "hold_map"
      }
@@ -2777,7 +2822,7 @@
      "name": "AUDIO",
      "type": "AUDIO",
      "links": [
-      102
+      103
      ]
     }
    ],
@@ -2790,7 +2835,7 @@
    ]
   },
   {
-   "id": 59,
+   "id": 60,
    "type": "VAEEncodeAudio",
    "pos": [
     3840,
@@ -2807,12 +2852,12 @@
     {
      "name": "audio",
      "type": "AUDIO",
-     "link": 102
+     "link": 103
     },
     {
      "name": "vae",
      "type": "VAE",
-     "link": 103
+     "link": 104
     }
    ],
    "outputs": [
@@ -2830,7 +2875,7 @@
    "widgets_values": []
   },
   {
-   "id": 60,
+   "id": 61,
    "type": "LoraLoaderModelOnly",
    "pos": [
     900,
@@ -2847,7 +2892,7 @@
     {
      "name": "model",
      "type": "MODEL",
-     "link": 104
+     "link": 105
     }
    ],
    "outputs": [
@@ -2855,7 +2900,7 @@
      "name": "MODEL",
      "type": "MODEL",
      "links": [
-      105
+      106
      ]
     }
    ],
@@ -2869,7 +2914,7 @@
    "title": "RELAY: DMAD turbo 0.8 (the take is already fixed)"
   },
   {
-   "id": 61,
+   "id": 62,
    "type": "MiniMaxH3SigmaShift",
    "pos": [
     1320,
@@ -2886,7 +2931,7 @@
     {
      "name": "model",
      "type": "MODEL",
-     "link": 105
+     "link": 106
     }
    ],
    "outputs": [
@@ -2894,7 +2939,7 @@
      "name": "MODEL",
      "type": "MODEL",
      "links": [
-      120
+      121
      ]
     }
    ],
@@ -2908,7 +2953,7 @@
    "title": "RELAY: shift for the detail pass"
   },
   {
-   "id": 62,
+   "id": 63,
    "type": "LTXVSeparateAVLatent",
    "pos": [
     9300,
@@ -2925,7 +2970,7 @@
     {
      "name": "av_latent",
      "type": "LATENT",
-     "link": 106
+     "link": 107
     }
    ],
    "outputs": [
@@ -2933,7 +2978,7 @@
      "name": "video_latent",
      "type": "LATENT",
      "links": [
-      107
+      108
      ]
     },
     {
@@ -2949,7 +2994,7 @@
    "title": "HIRES: split video / audio"
   },
   {
-   "id": 63,
+   "id": 64,
    "type": "VAEDecode",
    "pos": [
     9720,
@@ -2966,12 +3011,12 @@
     {
      "name": "samples",
      "type": "LATENT",
-     "link": 107
+     "link": 108
     },
     {
      "name": "vae",
      "type": "VAE",
-     "link": 108
+     "link": 109
     }
    ],
    "outputs": [
@@ -2979,7 +3024,7 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      112
+      113
      ]
     }
    ],
@@ -2990,7 +3035,7 @@
    "title": "RELAY: decode 1920x1088 (int8 VAE)"
   },
   {
-   "id": 64,
+   "id": 65,
    "type": "H3FaceAtlasRescale",
    "pos": [
     6780,
@@ -3007,12 +3052,12 @@
     {
      "name": "atlas",
      "type": "H3_FACE_ATLAS",
-     "link": 109
+     "link": 110
     },
     {
      "name": "width",
      "type": "INT",
-     "link": 110,
+     "link": 111,
      "widget": {
       "name": "width"
      }
@@ -3020,7 +3065,7 @@
     {
      "name": "height",
      "type": "INT",
-     "link": 111,
+     "link": 112,
      "widget": {
       "name": "height"
      }
@@ -3031,7 +3076,7 @@
      "name": "H3_FACE_ATLAS",
      "type": "H3_FACE_ATLAS",
      "links": [
-      114
+      115
      ]
     }
    ],
@@ -3045,7 +3090,7 @@
    "title": "RELAY: FaceDetail atlas scaled to the hires size"
   },
   {
-   "id": 65,
+   "id": 66,
    "type": "H3FaceAtlasStitchChunked",
    "pos": [
     10140,
@@ -3062,17 +3107,17 @@
     {
      "name": "images",
      "type": "IMAGE",
-     "link": 112
+     "link": 113
     },
     {
      "name": "refined",
      "type": "IMAGE",
-     "link": 113
+     "link": 114
     },
     {
      "name": "atlas",
      "type": "H3_FACE_ATLAS",
-     "link": 114
+     "link": 115
     }
    ],
    "outputs": [
@@ -3080,7 +3125,7 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      116
+      117
      ]
     }
    ],
@@ -3098,7 +3143,7 @@
    "title": "RELAY: FaceDetail's face tiles stitched onto the 1920 frames (the final keeps the preview's faces)"
   },
   {
-   "id": 66,
+   "id": 67,
    "type": "H3HoldTransfer",
    "pos": [
     10560,
@@ -3115,17 +3160,17 @@
     {
      "name": "reference",
      "type": "IMAGE",
-     "link": 115
+     "link": 116
     },
     {
      "name": "images",
      "type": "IMAGE",
-     "link": 116
+     "link": 117
     },
     {
      "name": "source",
      "type": "IMAGE",
-     "link": 117
+     "link": 118
     }
    ],
    "outputs": [
@@ -3133,7 +3178,7 @@
      "name": "images",
      "type": "IMAGE",
      "links": [
-      118
+      119
      ]
     },
     {
@@ -3153,7 +3198,7 @@
    "title": "RELAY: Hold Transfer: the 0.5 MP holds onto the 1920 frames; source = Anime Cadence's input, so each hold shows the drawing Cadence picked. Never re-run Anime Cadence after hires"
   },
   {
-   "id": 67,
+   "id": 68,
    "type": "VHS_VideoCombine",
    "pos": [
     10980,
@@ -3170,12 +3215,12 @@
     {
      "name": "images",
      "type": "IMAGE",
-     "link": 118
+     "link": 119
     },
     {
      "name": "audio",
      "type": "AUDIO",
-     "link": 119
+     "link": 120
     },
     {
      "name": "meta_batch",
@@ -3218,7 +3263,7 @@
    "title": "Final: 1920x1088"
   },
   {
-   "id": 68,
+   "id": 69,
    "type": "H3RelayHires",
    "pos": [
     8880,
@@ -3226,7 +3271,7 @@
    ],
    "size": [
     380,
-    496
+    574
    ],
    "flags": {},
    "order": 21,
@@ -3235,32 +3280,32 @@
     {
      "name": "model",
      "type": "MODEL",
-     "link": 120
+     "link": 121
     },
     {
      "name": "positive",
      "type": "CONDITIONING",
-     "link": 121
+     "link": 122
     },
     {
      "name": "latent",
      "type": "LATENT",
-     "link": 122
+     "link": 123
     },
     {
      "name": "images",
      "type": "IMAGE",
-     "link": 123
+     "link": 124
     },
     {
      "name": "vae",
      "type": "VAE",
-     "link": 124
+     "link": 125
     },
     {
      "name": "width",
      "type": "INT",
-     "link": 125,
+     "link": 126,
      "widget": {
       "name": "width"
      }
@@ -3268,10 +3313,20 @@
     {
      "name": "height",
      "type": "INT",
-     "link": 126,
+     "link": 127,
      "widget": {
       "name": "height"
      }
+    },
+    {
+     "name": "upscale_model",
+     "type": "UPSCALE_MODEL",
+     "link": null
+    },
+    {
+     "name": "assist_vae",
+     "type": "VAE",
+     "link": null
     }
    ],
    "outputs": [
@@ -3279,7 +3334,7 @@
      "name": "latent",
      "type": "LATENT",
      "links": [
-      106
+      107
      ]
     },
     {
@@ -3300,12 +3355,13 @@
     4,
     108,
     "fixed",
-    8
+    8,
+    false
    ],
    "title": "H3 RELAY HIRES: AnimeSR -> 1 DMAD step at sigma 0.60 at 1920, audio pinned; window 4 + anchors every 8 (about half the time of dense; 0 = dense)"
   },
   {
-   "id": 69,
+   "id": 70,
    "type": "Note",
    "pos": [
     -560,
@@ -3322,7 +3378,7 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "RELAY HIRES, example 4 of 4: + Fast De-rope + FaceDetail + Anime Cadence (the full anime pipeline).\n\nAnime Cadence puts the clip on 2s/3s holds like hand-drawn anime. The relay renders the frames before Cadence (so the face tiles stay on their frames), and Hold Transfer copies the 0.5 MP holds onto the 1920 frames; with its `source` input each hold shows the drawing Cadence picked. Never re-run Anime Cadence after hires.\n\nSet the pass-1 size, hires scale and prompt in the blue SETTINGS group. Needs: ComfyUI-H3-AnimeCadence, ComfyUI-H3-FaceDetail, ComfyUI-H3-FastDerope, ComfyUI-H3-RelayHires, ComfyUI-H3-ResCascade, ComfyUI-MAINodes, ComfyUI-VideoHelperSuite, comfyui_essentials. Models: MiniMax H3 (int8 DiT, text encoder, fp16 + int8 video VAEs, audio VAE), taeh3, the DMAD 4-step turbo LoRA, FaceDetail's anime face detector (see its README).\n\nTested: 216 s end to end on an RTX 5090 (5 s clip, 124 frames)."
+    "RELAY HIRES, example 4 of 4: + Fast De-rope + FaceDetail + Anime Cadence (the full anime pipeline).\n\nAnime Cadence puts the clip on 2s/3s holds like hand-drawn anime. The relay renders the frames before Cadence (so the face tiles stay on their frames), and Hold Transfer copies the 0.5 MP holds onto the 1920 frames; with its `source` input each hold shows the drawing Cadence picked. Never re-run Anime Cadence after hires.\n\nSet the pass-1 size, hires scale and prompt in the blue SETTINGS group. Needs: ComfyUI-H3-AnimeCadence, ComfyUI-H3-FaceDetail, ComfyUI-H3-FastDerope, ComfyUI-H3-RelayHires, ComfyUI-H3-ResCascade, ComfyUI-MAINodes, ComfyUI-VideoHelperSuite, comfyui_essentials. Models: MiniMax H3 (int8 DiT, text encoder, fp16 + int8 video VAEs, audio VAE), taeh3, the DMAD 4-step turbo LoRA, FaceDetail's anime face detector (see its README).\n\nTested: 182 s end to end on an RTX 5090 (5 s clip, 124 frames)."
    ]
   }
  ],
@@ -3537,7 +3593,7 @@
   ],
   [
    27,
-   59,
+   60,
    0,
    23,
    3,
@@ -3561,7 +3617,7 @@
   ],
   [
    30,
-   57,
+   58,
    0,
    24,
    2,
@@ -3729,7 +3785,7 @@
   ],
   [
    51,
-   56,
+   57,
    0,
    35,
    0,
@@ -4001,167 +4057,167 @@
   ],
   [
    85,
+   50,
+   0,
+   51,
+   0,
+   "MODEL"
+  ],
+  [
+   86,
    47,
    0,
-   50,
+   51,
    1,
    "CONDITIONING"
   ],
   [
-   86,
+   87,
    43,
    2,
-   53,
+   54,
    0,
    "H3_FACE_ATLAS"
   ],
   [
-   87,
-   51,
+   88,
+   52,
    0,
-   54,
+   55,
    0,
    "NOISE"
   ],
   [
-   88,
-   50,
+   89,
+   51,
    0,
-   54,
+   55,
    1,
    "GUIDER"
-  ],
-  [
-   89,
-   52,
-   0,
-   54,
-   2,
-   "SAMPLER"
   ],
   [
    90,
    53,
    0,
+   55,
+   2,
+   "SAMPLER"
+  ],
+  [
+   91,
    54,
+   0,
+   55,
    3,
    "SIGMAS"
   ],
   [
-   91,
+   92,
    46,
    0,
-   54,
-   4,
-   "LATENT"
-  ],
-  [
-   92,
-   54,
-   0,
    55,
-   0,
+   4,
    "LATENT"
   ],
   [
    93,
+   55,
+   0,
+   56,
+   0,
+   "LATENT"
+  ],
+  [
+   94,
    9,
    0,
-   55,
+   56,
    1,
    "VAE"
   ],
   [
-   94,
+   95,
    40,
    0,
-   56,
+   57,
    0,
-   "IMAGE"
-  ],
-  [
-   95,
-   55,
-   0,
-   56,
-   1,
    "IMAGE"
   ],
   [
    96,
+   56,
+   0,
+   57,
+   1,
+   "IMAGE"
+  ],
+  [
+   97,
    43,
    2,
-   56,
+   57,
    2,
    "H3_FACE_ATLAS"
   ],
   [
-   97,
+   98,
    5,
    0,
-   57,
+   58,
    0,
-   "STRING"
-  ],
-  [
-   98,
-   41,
-   1,
-   57,
-   1,
    "STRING"
   ],
   [
    99,
-   38,
-   3,
-   57,
-   2,
-   "INT"
-  ],
-  [
-   100,
-   34,
-   0,
-   58,
-   0,
-   "AUDIO"
-  ],
-  [
-   101,
    41,
-   4,
+   1,
    58,
    1,
    "STRING"
   ],
   [
-   102,
+   100,
+   38,
+   3,
    58,
+   2,
+   "INT"
+  ],
+  [
+   101,
+   34,
    0,
    59,
    0,
    "AUDIO"
   ],
   [
+   102,
+   41,
+   4,
+   59,
+   1,
+   "STRING"
+  ],
+  [
    103,
+   59,
+   0,
+   60,
+   0,
+   "AUDIO"
+  ],
+  [
+   104,
    10,
    0,
-   59,
+   60,
    1,
    "VAE"
   ],
   [
-   104,
-   12,
-   0,
-   60,
-   0,
-   "MODEL"
-  ],
-  [
    105,
-   60,
+   12,
    0,
    61,
    0,
@@ -4169,15 +4225,15 @@
   ],
   [
    106,
-   68,
+   61,
    0,
    62,
    0,
-   "LATENT"
+   "MODEL"
   ],
   [
    107,
-   62,
+   69,
    0,
    63,
    0,
@@ -4185,153 +4241,161 @@
   ],
   [
    108,
+   63,
+   0,
+   64,
+   0,
+   "LATENT"
+  ],
+  [
+   109,
    9,
    0,
-   63,
+   64,
    1,
    "VAE"
   ],
   [
-   109,
+   110,
    43,
    2,
-   64,
+   65,
    0,
    "H3_FACE_ATLAS"
   ],
   [
-   110,
+   111,
    3,
    0,
-   64,
+   65,
    1,
-   "INT"
-  ],
-  [
-   111,
-   4,
-   0,
-   64,
-   2,
    "INT"
   ],
   [
    112,
-   63,
+   4,
    0,
    65,
-   0,
-   "IMAGE"
+   2,
+   "INT"
   ],
   [
    113,
-   55,
+   64,
    0,
-   65,
-   1,
+   66,
+   0,
    "IMAGE"
   ],
   [
    114,
-   64,
+   56,
    0,
+   66,
+   1,
+   "IMAGE"
+  ],
+  [
+   115,
    65,
+   0,
+   66,
    2,
    "H3_FACE_ATLAS"
   ],
   [
-   115,
+   116,
    35,
    0,
-   66,
+   67,
    0,
-   "IMAGE"
-  ],
-  [
-   116,
-   65,
-   0,
-   66,
-   1,
    "IMAGE"
   ],
   [
    117,
-   56,
-   0,
    66,
-   2,
+   0,
+   67,
+   1,
    "IMAGE"
   ],
   [
    118,
-   66,
+   57,
    0,
    67,
-   0,
+   2,
    "IMAGE"
   ],
   [
    119,
+   67,
+   0,
+   68,
+   0,
+   "IMAGE"
+  ],
+  [
+   120,
    34,
    0,
-   67,
+   68,
    1,
    "AUDIO"
   ],
   [
-   120,
-   61,
+   121,
+   62,
    0,
-   68,
+   69,
    0,
    "MODEL"
   ],
   [
-   121,
+   122,
    14,
    0,
-   68,
+   69,
    1,
    "CONDITIONING"
   ],
   [
-   122,
+   123,
    19,
    0,
-   68,
+   69,
    2,
    "LATENT"
   ],
   [
-   123,
-   56,
+   124,
+   57,
    0,
-   68,
+   69,
    3,
    "IMAGE"
   ],
   [
-   124,
+   125,
    11,
    0,
-   68,
+   69,
    4,
    "VAE"
   ],
   [
-   125,
+   126,
    3,
    0,
-   68,
+   69,
    5,
    "INT"
   ],
   [
-   126,
+   127,
    4,
    0,
-   68,
+   69,
    6,
    "INT"
   ]

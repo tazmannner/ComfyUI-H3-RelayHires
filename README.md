@@ -96,7 +96,7 @@ should carry over to other samplers but was only measured with euler.
 of 20. In front of Relay Hires it's the fastest route we've tested, but it **renders its own take**: same prompt and
 seed, different framing, character designs, acting and soundtrack. Not worse, different. Use it when you want max
 speed; keep the 20-step pass 1 (examples 1-8) when you want the base model's take. Example workflows `1_B` and `4_B`
-are 1 and 4 with it (111 -> 69 s and 216 -> 174 s; pass 1 60 -> 22 s).
+are 1 and 4 with it (109 -> 65 s and 182 -> 139 s; pass 1 60 -> 22 s).
 
 [![cyberpunk alley: 20-step pass 1, Pika pass 1 + Relay Hires, 20-step pass 1 + Relay Hires](assets/cyber_pika_3way.webp)](assets/cyber_pika_3way_audio_tour.mp4)
 
@@ -169,6 +169,9 @@ runs the 1920 step 2 steps from 0.57 with a 4-frame window and encodes with the 
 | Pika in FaceDetail | same faces as DMAD (mean difference ~1/255); on Pika's own sigma knots one step fewer on mid-size faces (133 -> 99 s) | optional |
 | Pika in Fast De-rope (3 lcm steps from 0.8) | keeps pass 1's framing, but drops eye highlights, smudges cheeks, thins sleeve folds | not adopted |
 | **Fast De-rope pass 2: 4 DMAD steps from 0.8** instead of the 8-step inject-0.5 schedule | keeps pass 1's framing and character positions (the old schedule moved the camera and re-staged the fight) with DMAD's line detail, same time (37 vs 38 s); on the examples' market clip the redrawn span stays closer to pass 1 too (mean difference 7.6 vs 10.1) | **examples 2-4, 6-8, 4_B** |
+| **Fast De-rope pass 2: 2 DMAD steps (0.8, 0.4, 0)** instead of 4 (2026-11-15) | same drawings on a 10 s fight at 1 MP and on the market clip, half the time (152 -> 81 s on the fight) | **all examples** |
+| Segment Splice `match_exposure` (2026-11-15) | the redraw came back ~4% darker than pass 1; one gain per shot and colour channel puts it back (94.3 -> 98.4 against pass 1's 98.6) | **all examples** |
+| window attention in FaceDetail's redraw (2026-11-15) | same faces, 93 -> 64 s on the fight | **all examples** |
 | **window 4 + anchors every 8 on the 1920 step** | about half the time of dense (115 -> 64 s, 92 -> 53 s), same sharpness and still-line flicker | **all examples** |
 | Pika vs the 20-step pass 1, audio | same take and loudness; the 20-step take had a fuller music bed, Pika's took 3x less time | Pika stays the max-speed option |
 
@@ -193,8 +196,11 @@ If you see it, use [`4_relay_hires_derope_facedetail_cadence_SOLVAE.json`](examp
 or change any workflow by hand: load `minimax_h3_sol_vae_int8_convrot.safetensors` (from
 [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3), `vae/`; base model
 [Efficient-Large-Model/Sol-H3-VAE](https://huggingface.co/Efficient-Large-Model/Sol-H3-VAE)) with a VAELoader and wire
-it into **H3 Relay Hires**' `vae` (the encode) and the **1920 VAE Decode** (or H3 Relay Finish's `vae`). Sol has its own
-encoder, so the latent frames come out even; its distilled decoder is the fast part.
+it into **H3 Relay Hires**' `assist_vae` (taeh3 stays in `vae`) and the **1920 VAE Decode** (or H3 Relay Finish's `vae`).
+With `assist_vae`, taeh3 still encodes the 1920 frames, Sol encodes the 0.5 MP frames, and Sol's low frequencies replace
+taeh3's: the pulse is a smooth error, so that removes most of it at about half the time of a full-size Sol encode, and
+the result is crisper (and 1-2% darker) than with Sol alone. For none of the pulse at all, wire Sol straight into `vae`
+instead (slower and softer, the numbers below). Sol's distilled decoder is the fast part.
 
 ![track brightness vs pass 1, frame by frame: taeh3 jumps every 4th frame, Sol stays flat](assets/taeh3_pulse_chart.png)
 
@@ -204,9 +210,11 @@ encoder, so the latent frames come out even; its distilled decoder is the fast p
 | full int8 VAE | none | 4.3-4.7 | 169 + 38 s |
 | **Sol-H3 VAE** | **none** | 4.4-4.9 | 168 + 15 s |
 
-At 1:1 the line art and eyes look the same in all three. On the 5 s example clip the SOLVAE workflow takes 244 s end to
-end against 217 s for example 4 (the 1920 step 37 -> 58 s): Sol's encode is as slow as the full VAE's, its decode is
-faster than the stock one. The other examples keep taeh3, since most clips don't show the pulse.
+At 1:1 the line art and eyes look the same in all three. Sol's encode is as slow as the full VAE's, its decode is
+faster than the stock one. With `assist_vae` (the SOLVAE example since 0.3.1) the 5 s example clip takes 179 s end to
+end against 182 s for example 4, the 4-frame pattern on it drops from 0.22 to 0.15, and fine detail goes up (Laplacian
+4.3 -> 7.9: visibly crisper lines and textures). On a 10 s 1 MP fight the relay node took 94 s instead of 124 s with a
+full-size Sol encode. The other examples keep taeh3, since most clips don't show the pulse.
 
 Also tried: a community anime fine-tune of the H3 VAE
 ([Seamless Anime VAE](https://civitai.com/models/3025416/minimax-h3-seamless-anime-vae)) on both ends. No pulse either
@@ -225,7 +233,9 @@ Sol, and it's ~50 s slower on 15 s (full-size decoder).
 
 Settings on H3 Relay Hires: `sigma_start` 0.60, `steps` 1, `window` 4 with `anchor_stride` 8 (the example workflows;
 `window` 0 = dense, the node default, about twice as slow on long clips for the same result). The `upscaler` list
-shows AnimeSR models in `models/` plus `lanczos`.
+shows AnimeSR models in `models/` plus `lanczos`. `return_upscaled` off (the examples) keeps the full-size upscaled
+frames out of ComfyUI's cache when nothing reads that output (6.6 GB for 10 s at 1920x1088); `assist_vae` is the
+[flicker fix](#flicker-fix-sol-h3-vae-on-the-1920-step-optional).
 
 ## Example workflows
 
@@ -243,20 +253,21 @@ megapixels, 0.5 MP), the hires scale (2.0) and one prompt box; each saves the 0.
 
 | workflow | what it adds | end to end* | packs it needs besides this one |
 |---|---|---|---|
-| [`1_relay_hires.json`](example_workflows/1_relay_hires.json) | relay only | 111 s | FastDerope (its taeh3 loader) |
-| [`2_relay_hires_derope.json`](example_workflows/2_relay_hires_derope.json) | Fast De-rope: smeared fast motion comes back as clean drawings on 2s before the relay | 136 s | FastDerope, MAINodes |
-| [`3_relay_hires_derope_facedetail.json`](example_workflows/3_relay_hires_derope_facedetail.json) | + FaceDetail: small faces redrawn at 0.5 MP; its face tiles are stitched again onto the 1920 frames, so the final keeps the preview's faces | 212 s | + FaceDetail, ResCascade |
-| [`4_relay_hires_derope_facedetail_cadence.json`](example_workflows/4_relay_hires_derope_facedetail_cadence.json) | + Anime Cadence: 2s/3s holds, carried to 1920 by Hold Transfer | 216 s | + AnimeCadence |
+| [`1_relay_hires.json`](example_workflows/1_relay_hires.json) | relay only | 109 s | FastDerope (its taeh3 loader) |
+| [`2_relay_hires_derope.json`](example_workflows/2_relay_hires_derope.json) | Fast De-rope: smeared fast motion comes back as clean drawings on 2s before the relay | 128 s | FastDerope, MAINodes |
+| [`3_relay_hires_derope_facedetail.json`](example_workflows/3_relay_hires_derope_facedetail.json) | + FaceDetail: small faces redrawn at 0.5 MP; its face tiles are stitched again onto the 1920 frames, so the final keeps the preview's faces | 179 s | + FaceDetail, ResCascade |
+| [`4_relay_hires_derope_facedetail_cadence.json`](example_workflows/4_relay_hires_derope_facedetail_cadence.json) | + Anime Cadence: 2s/3s holds, carried to 1920 by Hold Transfer | 182 s | + AnimeCadence |
 | [`5_relay_hires_fast_tail.json`](example_workflows/5_relay_hires_fast_tail.json) | 1 with the H3 Fast Tail Sampler in pass 1 | 97 s\*\* | as 1 |
-| [`6_relay_hires_derope_fast_tail.json`](example_workflows/6_relay_hires_derope_fast_tail.json) | 2 with the H3 Fast Tail Sampler in pass 1 | 122 s\*\* | as 2 |
-| [`7_relay_hires_derope_facedetail_fast_tail.json`](example_workflows/7_relay_hires_derope_facedetail_fast_tail.json) | 3 with the H3 Fast Tail Sampler in pass 1 | 198 s\*\* | as 3 |
-| [`8_relay_hires_derope_facedetail_cadence_fast_tail.json`](example_workflows/8_relay_hires_derope_facedetail_cadence_fast_tail.json) | 4 with the H3 Fast Tail Sampler in pass 1 | 201 s\*\* | as 4 |
-| [`1_B_relay_hires_PIKA6STEP.json`](example_workflows/1_B_relay_hires_PIKA6STEP.json) | 1 with Pika H3 Flex in pass 1 (6 steps, its own take) | 69 s\*\* | as 1, + the Pika H3 Flex fl2va LoRA |
-| [`4_B_relay_hires_derope_facedetail_cadence_PIKA6STEP.json`](example_workflows/4_B_relay_hires_derope_facedetail_cadence_PIKA6STEP.json) | 4 with Pika H3 Flex in pass 1 (6 steps, its own take) | 174 s\*\* | as 4, + the Pika H3 Flex fl2va LoRA |
-| [`4_relay_hires_derope_facedetail_cadence_SOLVAE.json`](example_workflows/4_relay_hires_derope_facedetail_cadence_SOLVAE.json) | 4 with the Sol-H3 VAE for the 1920 encode and decode: no 4-frame brightness flicker | 244 s | as 4, + the Sol-H3 int8 VAE |
+| [`6_relay_hires_derope_fast_tail.json`](example_workflows/6_relay_hires_derope_fast_tail.json) | 2 with the H3 Fast Tail Sampler in pass 1 | 116 s\*\* | as 2 |
+| [`7_relay_hires_derope_facedetail_fast_tail.json`](example_workflows/7_relay_hires_derope_facedetail_fast_tail.json) | 3 with the H3 Fast Tail Sampler in pass 1 | 167 s\*\* | as 3 |
+| [`8_relay_hires_derope_facedetail_cadence_fast_tail.json`](example_workflows/8_relay_hires_derope_facedetail_cadence_fast_tail.json) | 4 with the H3 Fast Tail Sampler in pass 1 | 170 s\*\* | as 4 |
+| [`1_B_relay_hires_PIKA6STEP.json`](example_workflows/1_B_relay_hires_PIKA6STEP.json) | 1 with Pika H3 Flex in pass 1 (6 steps, its own take) | 65 s\*\* | as 1, + the Pika H3 Flex fl2va LoRA |
+| [`4_B_relay_hires_derope_facedetail_cadence_PIKA6STEP.json`](example_workflows/4_B_relay_hires_derope_facedetail_cadence_PIKA6STEP.json) | 4 with Pika H3 Flex in pass 1 (6 steps, its own take) | 139 s\*\* | as 4, + the Pika H3 Flex fl2va LoRA |
+| [`4_relay_hires_derope_facedetail_cadence_SOLVAE.json`](example_workflows/4_relay_hires_derope_facedetail_cadence_SOLVAE.json) | 4 with the Sol-H3 VAE assisting the 1920 encode and doing the decode: next to no 4-frame brightness flicker, crisper | 179 s | as 4, + the Sol-H3 int8 VAE |
 
 *1920x1088, 124 frames (5 s), RTX 5090. FaceDetail's cost depends on the clip: here it redrew four face tracks of
-~30 px and took ~80 s, re-stitch included.
+~30 px and took ~50 s, re-stitch included. Timed 2026-11-15 with the 0.3.1 settings (De-rope in 2 steps, exposure
+match, window attention in FaceDetail).
 
 \*\*Timed in the session right after 1-4 (0.2.1 settings: window 4 on the 1920 step, De-rope from 0.8); the stages
 already cached from that run (text encode, model loads, ~4 s) are counted with their times from it. Pass 1 61 -> 47 s
@@ -277,7 +288,7 @@ pass 2 takes the same time (15 -> 14 s); the rest is FaceDetail's CPU steps, whi
 
 - MiniMax H3 in ComfyUI (the example workflows load the fp16 and int8 video VAEs and the audio VAE), the DMAD 4-step
   turbo LoRA for H3
-- a taeh3 loader for the encode (e.g. ComfyUI-H3-FastDerope's); the SOLVAE example uses the Sol-H3 int8 VAE instead
+- a taeh3 loader for the encode (e.g. ComfyUI-H3-FastDerope's); the SOLVAE example adds the Sol-H3 int8 VAE
 - `models/animesr_v1.safetensors` (included)
 - the example workflows also use comfyui_essentials (SimpleMath+) for the size settings, and the packs listed above
 

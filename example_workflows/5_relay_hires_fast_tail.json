@@ -1160,7 +1160,7 @@
    ],
    "size": [
     380,
-    496
+    574
    ],
    "flags": {},
    "order": 6,
@@ -1206,6 +1206,16 @@
      "widget": {
       "name": "height"
      }
+    },
+    {
+     "name": "upscale_model",
+     "type": "UPSCALE_MODEL",
+     "link": null
+    },
+    {
+     "name": "assist_vae",
+     "type": "VAE",
+     "link": null
     }
    ],
    "outputs": [
@@ -1234,7 +1244,8 @@
     4,
     108,
     "fixed",
-    8
+    8,
+    false
    ],
    "title": "H3 RELAY HIRES: AnimeSR -> 1 DMAD step at sigma 0.60 at 1920, audio pinned; window 4 + anchors every 8 (about half the time of dense; 0 = dense)"
   },

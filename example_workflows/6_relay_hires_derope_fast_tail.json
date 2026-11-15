@@ -1317,9 +1317,9 @@
     "Node name for S&R": "ManualSigmas"
    },
    "widgets_values": [
-    "0.8, 0.6, 0.4, 0.2, 0.0"
+    "0.8, 0.4, 0.0"
    ],
-   "title": "PASS 2 (De-rope): 4 DMAD steps from 0.8 - keeps pass 1's framing and poses"
+   "title": "PASS 2 (De-rope): 2 DMAD steps from 0.8 - keeps pass 1's framing and poses (same drawings as 4 steps, half the time)"
   },
   {
    "id": 31,
@@ -1784,7 +1784,7 @@
    ],
    "size": [
     380,
-    236
+    262
    ],
    "flags": {},
    "order": 14,
@@ -1822,7 +1822,8 @@
    "widgets_values": [
     6,
     true,
-    0.03
+    0.03,
+    true
    ],
    "title": "FAST DE-ROPE: the redrawn burst spliced into pass 1"
   },
@@ -2324,7 +2325,7 @@
    ],
    "size": [
     380,
-    496
+    574
    ],
    "flags": {},
    "order": 15,
@@ -2370,6 +2371,16 @@
      "widget": {
       "name": "height"
      }
+    },
+    {
+     "name": "upscale_model",
+     "type": "UPSCALE_MODEL",
+     "link": null
+    },
+    {
+     "name": "assist_vae",
+     "type": "VAE",
+     "link": null
     }
    ],
    "outputs": [
@@ -2398,7 +2409,8 @@
     4,
     108,
     "fixed",
-    8
+    8,
+    false
    ],
    "title": "H3 RELAY HIRES: AnimeSR -> 1 DMAD step at sigma 0.60 at 1920, audio pinned; window 4 + anchors every 8 (about half the time of dense; 0 = dense)"
   },
@@ -2420,7 +2432,7 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "RELAY HIRES, example 6 of 8: example 2 with the H3 Fast Tail Sampler for pass 1.\n\nPass 1 runs the H3 Fast Tail Sampler instead of KSamplerSelect euler: the 12 euler steps where H3 decides the take (sigma >= 0.79) exactly as before, then 4 2nd-order steps for the smooth tail instead of 8. Pass 1 is ~20% faster with the same take, detail and soundtrack (the audio comes out ~0.5 dB louder, closer to a fully converged finish). De-rope, FaceDetail and the relay keep their own samplers. Keep BasicScheduler beta57 20.\n\nH3 smears very fast motion (a kick, a sword clash). The motion gate finds sustained fast motion in pass 1; only that burst is slowed down, redrawn as drawings on 2s (pass 2: 4 DMAD steps from 0.8, so the take's framing and poses stay; window attention) and spliced back, so the smeared frames come back as clean drawings before the relay. Calm clips skip pass 2. Then H3 Relay Hires to 1920 as in example 5.\n\nSet the pass-1 size, hires scale and prompt in the blue SETTINGS group. Needs: ComfyUI-H3-FastDerope, ComfyUI-H3-RelayHires, ComfyUI-MAINodes, ComfyUI-VideoHelperSuite, comfyui_essentials. Models: MiniMax H3 (int8 DiT, text encoder, fp16 + int8 video VAEs, audio VAE), taeh3, the DMAD 4-step turbo LoRA.\n\nTested: 122 s end to end on an RTX 5090 (5 s clip, 124 frames)."
+    "RELAY HIRES, example 6 of 8: example 2 with the H3 Fast Tail Sampler for pass 1.\n\nPass 1 runs the H3 Fast Tail Sampler instead of KSamplerSelect euler: the 12 euler steps where H3 decides the take (sigma >= 0.79) exactly as before, then 4 2nd-order steps for the smooth tail instead of 8. Pass 1 is ~20% faster with the same take, detail and soundtrack (the audio comes out ~0.5 dB louder, closer to a fully converged finish). De-rope, FaceDetail and the relay keep their own samplers. Keep BasicScheduler beta57 20.\n\nH3 smears very fast motion (a kick, a sword clash). The motion gate finds sustained fast motion in pass 1; only that burst is slowed down, redrawn as drawings on 2s (pass 2: 2 DMAD steps from 0.8, so the take's framing and poses stay; window attention) and spliced back with its exposure matched to pass 1, so the smeared frames come back as clean drawings before the relay. Calm clips skip pass 2. Then H3 Relay Hires to 1920 as in example 5.\n\nSet the pass-1 size, hires scale and prompt in the blue SETTINGS group. Needs: ComfyUI-H3-FastDerope, ComfyUI-H3-RelayHires, ComfyUI-MAINodes, ComfyUI-VideoHelperSuite, comfyui_essentials. Models: MiniMax H3 (int8 DiT, text encoder, fp16 + int8 video VAEs, audio VAE), taeh3, the DMAD 4-step turbo LoRA.\n\nTested: 116 s end to end on an RTX 5090 (5 s clip, 124 frames)."
    ]
   }
  ],
