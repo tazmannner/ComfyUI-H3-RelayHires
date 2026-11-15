@@ -335,6 +335,27 @@ def _model_upscale(upscale_model, frames, width, height, chunk=8):
     return torch.cat(out)
 
 
+def _coarse(z, cell):
+    """low band of a [B,C,T,h,w] video latent: area average over cell x cell latent px, bilinear back"""
+    b, c, t, h, w = z.shape
+    y = z.permute(0, 2, 1, 3, 4).reshape(b * t, c, h, w)
+    lo = F.interpolate(F.avg_pool2d(y, cell, cell, ceil_mode=True, count_include_pad=False), size=(h, w), mode="bilinear",
+                       align_corners=False)
+    return lo.reshape(b, t, c, h, w).permute(0, 2, 1, 3, 4)
+
+
+def _assist_low_band(video, small, cell=8):
+    """taeh3's latent with its low frequencies taken from a full VAE's encode of the frames at their pass-1 size. taeh3
+    encodes each latent frame a little off, which the decoder shows as one brighter frame in four; the error is smooth
+    over the picture, so the low band of an accurate (smaller, cheaper) encode removes it and taeh3's detail stays."""
+    if small.shape[2] != video.shape[2]:
+        raise ValueError(f"assist_vae gave {small.shape[2]} latent frames, vae {video.shape[2]}")
+    b, c, t, h, w = small.shape
+    up = F.interpolate(small.permute(0, 2, 1, 3, 4).reshape(b * t, c, h, w), size=video.shape[-2:], mode="bilinear",
+                       align_corners=False).reshape(b, t, c, *video.shape[-2:]).permute(0, 2, 1, 3, 4)
+    return video - _coarse(video, cell) + _coarse(up.to(video), cell)
+
+
 class H3RelayHires:
     _sr = {}
 
@@ -368,6 +389,10 @@ class H3RelayHires:
                                             "tooltip": "off: the `upscaled` output is only its first frame. Turn it off when "
                                                        "nothing uses that output: the full-size frames (6.6 GB for 10 s at "
                                                        "1952x1088) otherwise stay in ComfyUI's cache"}),
+            "assist_vae": ("VAE", {"tooltip": "optional, with taeh3 as `vae`: a full VAE (Sol-H3 or the H3 video VAE) "
+                                              "encodes the frames at their pass-1 size and its low frequencies replace "
+                                              "taeh3's. Removes taeh3's 4-frame brightness pulse at about half the time "
+                                              "of encoding the upscaled frames with the full VAE"}),
         }}
 
     RETURN_TYPES = ("LATENT", "IMAGE")
@@ -378,7 +403,7 @@ class H3RelayHires:
                    "size; one DMAD step at sigma 0.60 redraws the detail there. Audio pinned.")
 
     def run(self, model, positive, latent, images, vae, width, height, upscaler, sigma_start, steps, window, seed,
-            anchor_stride=8, upscale_model=None, return_upscaled=True):
+            anchor_stride=8, upscale_model=None, return_upscaled=True, assist_vae=None):
         import comfy.nested_tensor, comfy.sample, comfy.samplers, comfy.utils, latent_preview
         from comfy_extras.nodes_custom_sampler import Guider_Basic
         frames = images[..., :3]
@@ -395,6 +420,8 @@ class H3RelayHires:
                 self._sr[key] = animesr.load(os.path.join(MODELS, upscaler), dev)
             up = animesr.upscale_frames(self._sr[key], frames, (height, width))
         video = vae.encode(up).float()
+        if assist_vae is not None:
+            video = _assist_low_band(video, assist_vae.encode(frames).float())
         if not return_upscaled:
             up = up[:1].clone()   # drop the full-size frames before sampling, keep one frame for the output
         xs = _streams(latent)
