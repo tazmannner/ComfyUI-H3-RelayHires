@@ -364,6 +364,10 @@ class H3RelayHires:
                                                            "instead of AnimeSR, e.g. for painterly or realistic looks. Runs "
                                                            "at the model's own scale (x2, x4) and is area-resized to "
                                                            "width x height, so any hires scale works"}),
+            "return_upscaled": ("BOOLEAN", {"default": True,
+                                            "tooltip": "off: the `upscaled` output is only its first frame. Turn it off when "
+                                                       "nothing uses that output: the full-size frames (6.6 GB for 10 s at "
+                                                       "1952x1088) otherwise stay in ComfyUI's cache"}),
         }}
 
     RETURN_TYPES = ("LATENT", "IMAGE")
@@ -374,7 +378,7 @@ class H3RelayHires:
                    "size; one DMAD step at sigma 0.60 redraws the detail there. Audio pinned.")
 
     def run(self, model, positive, latent, images, vae, width, height, upscaler, sigma_start, steps, window, seed,
-            anchor_stride=8, upscale_model=None):
+            anchor_stride=8, upscale_model=None, return_upscaled=True):
         import comfy.nested_tensor, comfy.sample, comfy.samplers, comfy.utils, latent_preview
         from comfy_extras.nodes_custom_sampler import Guider_Basic
         frames = images[..., :3]
@@ -391,6 +395,8 @@ class H3RelayHires:
                 self._sr[key] = animesr.load(os.path.join(MODELS, upscaler), dev)
             up = animesr.upscale_frames(self._sr[key], frames, (height, width))
         video = vae.encode(up).float()
+        if not return_upscaled:
+            up = up[:1].clone()   # drop the full-size frames before sampling, keep one frame for the output
         xs = _streams(latent)
         streams, masks = [video], [torch.ones_like(video[:1, :1])]
         if len(xs) > 1:
