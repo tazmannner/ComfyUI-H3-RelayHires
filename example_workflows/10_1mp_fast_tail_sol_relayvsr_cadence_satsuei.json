@@ -1,0 +1,1701 @@
+{
+ "last_node_id": 33,
+ "last_link_id": 39,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    60,
+    -280
+   ],
+   "size": [
+    760,
+    260
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "integrated_multimodal_description: The video is 2d anime style, two shots with one cut.\n[Shot 1] A low wide shot angled slightly up frames a girl in a white summer dress standing alone at a seaside train platform, holding a suitcase in one hand while her wide-brimmed hat flutters in the breeze. She has dark brown hair, dark brown eyebrows and brown eyes. Her dark brown hair lifts around her shoulders and the hem of her dress ripples with the wind, sunlight glowing on her bare legs, and her own crisp shadow stretches across the concrete platform. Power lines stretch overhead, a rusted metal roof casts long shadows behind her, wildflowers sway at the edge of the track and the ocean sparkles in the distance. She looks toward the camera with a calm smile as the camera holds the low wide shot.\n[Shot 2] At 00:01.500, the shot cuts to a close medium shot with a slight handheld shake as she raises one hand to brush her dark brown hair away from her face against the wind. Strong summer sunlight falls on her from the side, casting crisp, hard-edged anime cel shadows across her face and dark brown eyebrows, neck, arm and dress, with the shadow of the platform roof cutting across her shoulder. The girl turns her face to look straight into the camera, meeting the viewer's eyes, and with a bright, warm voice raised over the wind (S1), calls out to the viewer and giggles: <d>[Japanese] \u5f85\u3063\u3066\u305f\u3093\u3060\u3088\u306d\uff01</d> Behind her a Japanese commuter train pulls into the station, throwing a strong gust across the platform that lifts her wide-brimmed hat off her head. She looks surprised for an instant, then breaks into a giggle as her hair streams sideways. As the train rushes past behind her in a long blur of carriages, she presses her fingertips to her lips and lets out a soft, cute laugh, her eyes closing into happy crescents while the carriages keep streaming by.\noverall_soundscape: Strong rushing wind carries across the open platform with breaking ocean waves and crying seagulls throughout. Wildflowers and grass rustle, her dress and hat flutter, and the approaching train builds from a distant rumble into a heavy gust of displaced air as it arrives, then the steady clatter of carriages rushing past behind her through to the end, under her soft, cute laugh.\nnon_diegetic_music: A calm, gentle solo piano at a slow tempo playing a soft melodic figure, continuing steadily and unhurried throughout the whole clip beneath the wind and the train."
+   ],
+   "title": "PROMPT (Summer Train Platform 1 MP Flagship)"
+  },
+  {
+   "id": 2,
+   "type": "UNETLoader",
+   "pos": [
+    60,
+    40
+   ],
+   "size": [
+    380,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      2
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "CLIPLoader",
+   "pos": [
+    60,
+    160
+   ],
+   "size": [
+    380,
+    106
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+    "minimax",
+    "default"
+   ]
+  },
+  {
+   "id": 4,
+   "type": "VAELoader",
+   "pos": [
+    60,
+    300
+   ],
+   "size": [
+    380,
+    58
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "minimax_h3_video_vae_fp16.safetensors"
+   ],
+   "title": "H3 Video VAE (encoding/conditioning)"
+  },
+  {
+   "id": 5,
+   "type": "VAELoader",
+   "pos": [
+    60,
+    396
+   ],
+   "size": [
+    380,
+    58
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      17
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "minimax_h3_sol_vae_int8_convrot.safetensors"
+   ],
+   "title": "Sol-H3 VAE (fast decode)"
+  },
+  {
+   "id": 6,
+   "type": "VAELoader",
+   "pos": [
+    60,
+    492
+   ],
+   "size": [
+    380,
+    58
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "minimax_h3_audio_vae_fp32.safetensors"
+   ],
+   "title": "H3 Audio VAE"
+  },
+  {
+   "id": 7,
+   "type": "ModelAttentionBackend",
+   "pos": [
+    490,
+    40
+   ],
+   "size": [
+    320,
+    58
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelAttentionBackend"
+   },
+   "widgets_values": [
+    "comfy kitchen attention"
+   ]
+  },
+  {
+   "id": 8,
+   "type": "MiniMaxH3SigmaShift",
+   "pos": [
+    850,
+    40
+   ],
+   "size": [
+    300,
+    82
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MiniMaxH3SigmaShift"
+   },
+   "widgets_values": [
+    12.0,
+    3.0
+   ]
+  },
+  {
+   "id": 9,
+   "type": "BlockSparseAttention",
+   "pos": [
+    1190,
+    40
+   ],
+   "size": [
+    340,
+    210
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      7,
+      9
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "BlockSparseAttention"
+   },
+   "widgets_values": [
+    "sol-attn",
+    1.3,
+    0.76,
+    1.0,
+    "",
+    12288,
+    256,
+    "exact_kv_and_rows",
+    false
+   ],
+   "title": "SOL-ATTN PASS 1 TAIL (0.76 -> lossless speedup)"
+  },
+  {
+   "id": 10,
+   "type": "MiniMaxH3ImageToVideo",
+   "pos": [
+    490,
+    170
+   ],
+   "size": [
+    340,
+    210
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 5
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 6
+    },
+    {
+     "name": "first_frame",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "last_frame",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "link": 1,
+     "widget": {
+      "name": "prompt"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      8
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MiniMaxH3ImageToVideo"
+   },
+   "widgets_values": [
+    "",
+    1344,
+    768,
+    124
+   ],
+   "title": "MiniMax H3 1 MP (1344x768, 124f = 5.2s)"
+  },
+  {
+   "id": 11,
+   "type": "BasicGuider",
+   "pos": [
+    1580,
+    40
+   ],
+   "size": [
+    240,
+    46
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 7
+    },
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "name": "GUIDER",
+     "type": "GUIDER",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "BasicGuider"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 12,
+   "type": "RandomNoise",
+   "pos": [
+    1190,
+    290
+   ],
+   "size": [
+    300,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "NOISE",
+     "type": "NOISE",
+     "links": [
+      10
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RandomNoise"
+   },
+   "widgets_values": [
+    7,
+    "fixed"
+   ]
+  },
+  {
+   "id": 13,
+   "type": "H3FastTailSampler",
+   "pos": [
+    1190,
+    410
+   ],
+   "size": [
+    300,
+    106
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "SAMPLER",
+     "type": "SAMPLER",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "H3FastTailSampler"
+   },
+   "widgets_values": [
+    0.79,
+    4,
+    "dpmpp_2m_flow"
+   ]
+  },
+  {
+   "id": 14,
+   "type": "BasicScheduler",
+   "pos": [
+    1580,
+    130
+   ],
+   "size": [
+    260,
+    106
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "SIGMAS",
+     "type": "SIGMAS",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "BasicScheduler"
+   },
+   "widgets_values": [
+    "beta57",
+    20,
+    1.0
+   ]
+  },
+  {
+   "id": 15,
+   "type": "SamplerCustomAdvanced",
+   "pos": [
+    1890,
+    40
+   ],
+   "size": [
+    260,
+    126
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "noise",
+     "type": "NOISE",
+     "link": 10
+    },
+    {
+     "name": "guider",
+     "type": "GUIDER",
+     "link": 11
+    },
+    {
+     "name": "sampler",
+     "type": "SAMPLER",
+     "link": 12
+    },
+    {
+     "name": "sigmas",
+     "type": "SIGMAS",
+     "link": 13
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 14
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output",
+     "type": "LATENT",
+     "links": [
+      15
+     ]
+    },
+    {
+     "name": "denoised_output",
+     "type": "LATENT",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SamplerCustomAdvanced"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 16,
+   "type": "LTXVSeparateAVLatent",
+   "pos": [
+    2200,
+    40
+   ],
+   "size": [
+    240,
+    46
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "av_latent",
+     "type": "LATENT",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video_latent",
+     "type": "LATENT",
+     "links": [
+      16
+     ]
+    },
+    {
+     "name": "audio_latent",
+     "type": "LATENT",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LTXVSeparateAVLatent"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 17,
+   "type": "VAEDecode",
+   "pos": [
+    2490,
+    40
+   ],
+   "size": [
+    210,
+    46
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 16
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 17
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      20,
+      23,
+      34
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 18,
+   "type": "VAEDecodeAudio",
+   "pos": [
+    2490,
+    140
+   ],
+   "size": [
+    210,
+    46
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 18
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "links": [
+      21,
+      39
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecodeAudio"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 19,
+   "type": "VHS_VideoCombine",
+   "pos": [
+    2760,
+    -290
+   ],
+   "size": [
+    340,
+    320
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 20
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 21
+    },
+    {
+     "name": "meta_batch",
+     "type": "VHS_BatchManager",
+     "link": null
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "Filenames",
+     "type": "VHS_FILENAMES",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VHS_VideoCombine"
+   },
+   "widgets_values": {
+    "frame_rate": 24,
+    "loop_count": 0,
+    "filename_prefix": "H3-Relay/10_1mp_relayvsr_cadence_satsuei_1mp_preview",
+    "format": "video/h264-mp4",
+    "pix_fmt": "yuv420p",
+    "crf": 14,
+    "save_metadata": true,
+    "trim_to_audio": false,
+    "pingpong": false,
+    "save_output": true,
+    "videopreview": {
+     "hidden": false,
+     "paused": false,
+     "params": {}
+    }
+   },
+   "title": "1 MP Preview"
+  },
+  {
+   "id": 20,
+   "type": "UNETLoader",
+   "pos": [
+    2490,
+    290
+   ],
+   "size": [
+    380,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      22,
+      24,
+      26
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "relayvsr_x2_lightx2v_int8_convrot.safetensors",
+    "default"
+   ],
+   "title": "RelayVSR x2 (LightX2V)"
+  },
+  {
+   "id": 21,
+   "type": "VAELoader",
+   "pos": [
+    2490,
+    410
+   ],
+   "size": [
+    380,
+    58
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      32
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "relayvsr_flash_vae_x2_fp32.safetensors"
+   ],
+   "title": "RelayVSR Flash VAE x2"
+  },
+  {
+   "id": 22,
+   "type": "RelayVSRConditioning",
+   "pos": [
+    2920,
+    80
+   ],
+   "size": [
+    260,
+    66
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 22
+    },
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 23
+    }
+   ],
+   "outputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "links": [
+      25
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      31
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RelayVSRConditioning"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 23,
+   "type": "BasicGuider",
+   "pos": [
+    3230,
+    80
+   ],
+   "size": [
+    240,
+    46
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 24
+    },
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 25
+    }
+   ],
+   "outputs": [
+    {
+     "name": "GUIDER",
+     "type": "GUIDER",
+     "links": [
+      28
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "BasicGuider"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 24,
+   "type": "RandomNoise",
+   "pos": [
+    2920,
+    210
+   ],
+   "size": [
+    260,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "NOISE",
+     "type": "NOISE",
+     "links": [
+      27
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RandomNoise"
+   },
+   "widgets_values": [
+    42,
+    "fixed"
+   ]
+  },
+  {
+   "id": 25,
+   "type": "KSamplerSelect",
+   "pos": [
+    2920,
+    320
+   ],
+   "size": [
+    260,
+    58
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "SAMPLER",
+     "type": "SAMPLER",
+     "links": [
+      29
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSamplerSelect"
+   },
+   "widgets_values": [
+    "euler"
+   ]
+  },
+  {
+   "id": 26,
+   "type": "BasicScheduler",
+   "pos": [
+    3230,
+    170
+   ],
+   "size": [
+    240,
+    106
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 26
+    }
+   ],
+   "outputs": [
+    {
+     "name": "SIGMAS",
+     "type": "SIGMAS",
+     "links": [
+      30
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "BasicScheduler"
+   },
+   "widgets_values": [
+    "simple",
+    1,
+    1.0
+   ]
+  },
+  {
+   "id": 27,
+   "type": "SamplerCustomAdvanced",
+   "pos": [
+    3520,
+    80
+   ],
+   "size": [
+    260,
+    126
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "noise",
+     "type": "NOISE",
+     "link": 27
+    },
+    {
+     "name": "guider",
+     "type": "GUIDER",
+     "link": 28
+    },
+    {
+     "name": "sampler",
+     "type": "SAMPLER",
+     "link": 29
+    },
+    {
+     "name": "sigmas",
+     "type": "SIGMAS",
+     "link": 30
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 31
+    }
+   ],
+   "outputs": [
+    {
+     "name": "output",
+     "type": "LATENT",
+     "links": [
+      33
+     ]
+    },
+    {
+     "name": "denoised_output",
+     "type": "LATENT",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SamplerCustomAdvanced"
+   },
+   "widgets_values": [],
+   "title": "RelayVSR 1-Step Sampler"
+  },
+  {
+   "id": 28,
+   "type": "VSRDecode",
+   "pos": [
+    3830,
+    80
+   ],
+   "size": [
+    260,
+    98
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 32
+    },
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 33
+    },
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 34
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      35
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VSRDecode"
+   },
+   "widgets_values": [
+    0.75
+   ],
+   "title": "VSR Decode (detail=0.75)"
+  },
+  {
+   "id": 29,
+   "type": "ImageScale",
+   "pos": [
+    4140,
+    80
+   ],
+   "size": [
+    280,
+    130
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 35
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      36
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageScale"
+   },
+   "widgets_values": [
+    "area",
+    1920,
+    1088,
+    "disabled"
+   ],
+   "title": "Area Scale -> 1920x1088"
+  },
+  {
+   "id": 30,
+   "type": "AnimeCadence",
+   "pos": [
+    4470,
+    80
+   ],
+   "size": [
+    380,
+    260
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 36
+    },
+    {
+     "name": "drawing_starts",
+     "type": "STRING",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      37
+     ]
+    },
+    {
+     "name": "report",
+     "type": "STRING",
+     "links": []
+    },
+    {
+     "name": "drawing_starts",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "AnimeCadence"
+   },
+   "widgets_values": [
+    "auto",
+    "sharpest",
+    2,
+    4,
+    1.0,
+    0,
+    "follow"
+   ],
+   "title": "Anime Cadence v2 (camera=follow)"
+  },
+  {
+   "id": 31,
+   "type": "AnimeSatsueiFinish",
+   "pos": [
+    4900,
+    80
+   ],
+   "size": [
+    360,
+    210
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 37
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      38
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "AnimeSatsueiFinish"
+   },
+   "widgets_values": [
+    0.08,
+    0.14,
+    0.85,
+    14.0,
+    0.012,
+    42
+   ],
+   "title": "Anime Satsuei Finish (Ink + Bloom + Grain)"
+  },
+  {
+   "id": 32,
+   "type": "VHS_VideoCombine",
+   "pos": [
+    5310,
+    80
+   ],
+   "size": [
+    360,
+    392
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 38
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 39
+    },
+    {
+     "name": "meta_batch",
+     "type": "VHS_BatchManager",
+     "link": null
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "Filenames",
+     "type": "VHS_FILENAMES",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VHS_VideoCombine"
+   },
+   "widgets_values": {
+    "frame_rate": 24,
+    "loop_count": 0,
+    "filename_prefix": "H3-Relay/10_1mp_relayvsr_cadence_satsuei_1920_final",
+    "format": "video/h264-mp4",
+    "pix_fmt": "yuv420p",
+    "crf": 14,
+    "save_metadata": true,
+    "trim_to_audio": false,
+    "pingpong": false,
+    "save_output": true,
+    "videopreview": {
+     "hidden": false,
+     "paused": false,
+     "params": {}
+    }
+   },
+   "title": "1920x1088 Final"
+  },
+  {
+   "id": 33,
+   "type": "Note",
+   "pos": [
+    860,
+    -280
+   ],
+   "size": [
+    860,
+    260
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "10 \u2014 1 MP FLAGSHIP ANIME PIPELINE (BEST QUALITY, ZERO TURBO LORA)\n\n1. Pass 1 at 1 MP (1344x768) with H3FastTailSampler + BlockSparseAttention (sol-attn, 0.76): -29% faster Pass 1, exact same take & audio (~109 s for 5 s).\n2. RelayVSR x2 (detail=0.75) -> Area 1920x1088: ~8 s compute, sharpest eyes/ink, zero 16-px sky grid.\n3. Anime Cadence v2 (camera=follow) + Anime Satsuei Finish (bloom_threshold=0.85): true 2s/3s anime cadence with silky 1s pans/3D moves, zero face blur, and BD compositing polish (~7 s).\n\nTotal: ~125 s for 5 s (~312 s for 10 s, -39% vs old 1 MP Relay). For max speed or rapid take-hunting, use the 0.5 MP Relay Hires workflows (5-8, ~87-94 s)."
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   10,
+   4,
+   "STRING"
+  ],
+  [
+   2,
+   2,
+   0,
+   7,
+   0,
+   "MODEL"
+  ],
+  [
+   3,
+   7,
+   0,
+   8,
+   0,
+   "MODEL"
+  ],
+  [
+   4,
+   8,
+   0,
+   9,
+   0,
+   "MODEL"
+  ],
+  [
+   5,
+   3,
+   0,
+   10,
+   0,
+   "CLIP"
+  ],
+  [
+   6,
+   4,
+   0,
+   10,
+   1,
+   "VAE"
+  ],
+  [
+   7,
+   9,
+   0,
+   11,
+   0,
+   "MODEL"
+  ],
+  [
+   8,
+   10,
+   0,
+   11,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   9,
+   9,
+   0,
+   14,
+   0,
+   "MODEL"
+  ],
+  [
+   10,
+   12,
+   0,
+   15,
+   0,
+   "NOISE"
+  ],
+  [
+   11,
+   11,
+   0,
+   15,
+   1,
+   "GUIDER"
+  ],
+  [
+   12,
+   13,
+   0,
+   15,
+   2,
+   "SAMPLER"
+  ],
+  [
+   13,
+   14,
+   0,
+   15,
+   3,
+   "SIGMAS"
+  ],
+  [
+   14,
+   10,
+   1,
+   15,
+   4,
+   "LATENT"
+  ],
+  [
+   15,
+   15,
+   0,
+   16,
+   0,
+   "LATENT"
+  ],
+  [
+   16,
+   16,
+   0,
+   17,
+   0,
+   "LATENT"
+  ],
+  [
+   17,
+   5,
+   0,
+   17,
+   1,
+   "VAE"
+  ],
+  [
+   18,
+   16,
+   1,
+   18,
+   0,
+   "LATENT"
+  ],
+  [
+   19,
+   6,
+   0,
+   18,
+   1,
+   "VAE"
+  ],
+  [
+   20,
+   17,
+   0,
+   19,
+   0,
+   "IMAGE"
+  ],
+  [
+   21,
+   18,
+   0,
+   19,
+   1,
+   "AUDIO"
+  ],
+  [
+   22,
+   20,
+   0,
+   22,
+   0,
+   "MODEL"
+  ],
+  [
+   23,
+   17,
+   0,
+   22,
+   1,
+   "IMAGE"
+  ],
+  [
+   24,
+   20,
+   0,
+   23,
+   0,
+   "MODEL"
+  ],
+  [
+   25,
+   22,
+   0,
+   23,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   26,
+   20,
+   0,
+   26,
+   0,
+   "MODEL"
+  ],
+  [
+   27,
+   24,
+   0,
+   27,
+   0,
+   "NOISE"
+  ],
+  [
+   28,
+   23,
+   0,
+   27,
+   1,
+   "GUIDER"
+  ],
+  [
+   29,
+   25,
+   0,
+   27,
+   2,
+   "SAMPLER"
+  ],
+  [
+   30,
+   26,
+   0,
+   27,
+   3,
+   "SIGMAS"
+  ],
+  [
+   31,
+   22,
+   1,
+   27,
+   4,
+   "LATENT"
+  ],
+  [
+   32,
+   21,
+   0,
+   28,
+   0,
+   "VAE"
+  ],
+  [
+   33,
+   27,
+   0,
+   28,
+   1,
+   "LATENT"
+  ],
+  [
+   34,
+   17,
+   0,
+   28,
+   2,
+   "IMAGE"
+  ],
+  [
+   35,
+   28,
+   0,
+   29,
+   0,
+   "IMAGE"
+  ],
+  [
+   36,
+   29,
+   0,
+   30,
+   0,
+   "IMAGE"
+  ],
+  [
+   37,
+   30,
+   0,
+   31,
+   0,
+   "IMAGE"
+  ],
+  [
+   38,
+   31,
+   0,
+   32,
+   0,
+   "IMAGE"
+  ],
+  [
+   39,
+   18,
+   0,
+   32,
+   1,
+   "AUDIO"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

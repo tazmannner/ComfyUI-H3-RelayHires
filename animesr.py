@@ -75,6 +75,8 @@ def load(path, device="cpu"):
 def upscale_frames(model, frames, size, batch=8, dtype=torch.float16):
     """frames: N x h x w x 3 (ComfyUI IMAGE, [0,1]) -> N x H x W x 3 on the frames' device"""
     dev = next(model.parameters()).device
+    # keep a batch at ~8 frames of 1952x1088: bigger outputs (wide masters, 4K) run in smaller batches, same result
+    batch = max(1, min(batch, int(batch * 1952 * 1088 / (size[0] * size[1]))))
     out = []
     for i in range(0, frames.shape[0], batch):
         x = frames[i:i + batch].to(dev, dtype).permute(0, 3, 1, 2)

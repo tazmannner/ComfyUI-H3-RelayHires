@@ -1,6 +1,6 @@
 {
- "last_node_id": 72,
- "last_link_id": 133,
+ "last_node_id": 74,
+ "last_link_id": 135,
  "nodes": [
   {
    "id": 1,
@@ -487,8 +487,7 @@
      "name": "MODEL",
      "type": "MODEL",
      "links": [
-      12,
-      14
+      134
      ]
     }
    ],
@@ -3074,7 +3073,7 @@
      "name": "MODEL",
      "type": "MODEL",
      "links": [
-      127
+      135
      ]
     }
    ],
@@ -3487,7 +3486,7 @@
     "animesr_v1.safetensors",
     0.6,
     1,
-    4,
+    0,
     108,
     "fixed",
     8,
@@ -3513,8 +3512,101 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "RELAY HIRES, example 8 of 8: example 4 with the H3 Fast Tail Sampler for pass 1.\n\nPass 1 runs the H3 Fast Tail Sampler instead of KSamplerSelect euler: the 12 euler steps where H3 decides the take (sigma >= 0.79) exactly as before, then 4 2nd-order steps for the smooth tail instead of 8. Pass 1 is ~20% faster with the same take, detail and soundtrack (the audio comes out ~0.5 dB louder, closer to a fully converged finish). De-rope, FaceDetail and the relay keep their own samplers. Keep BasicScheduler beta57 20.\n\nAnime Cadence puts the clip on 2s/3s holds like hand-drawn anime. The relay renders the frames before Cadence (so the face tiles stay on their frames), and Hold Transfer copies the 0.5 MP holds onto the 1920 frames; with its `source` input each hold shows the drawing Cadence picked. Never re-run Anime Cadence after hires.\n\nSet the pass-1 size, hires scale and prompt in the blue SETTINGS group. Needs: ComfyUI-H3-AnimeCadence, ComfyUI-H3-FaceDetail, ComfyUI-H3-FastDerope, ComfyUI-H3-RelayHires, ComfyUI-H3-ResCascade, ComfyUI-MAINodes, ComfyUI-VideoHelperSuite, comfyui_essentials. Models: MiniMax H3 (int8 DiT, text encoder, fp16 + int8 video VAEs, audio VAE), taeh3, the DMAD 4-step turbo LoRA, FaceDetail's anime face detector (see its README).\n\nTested: 175 s end to end on an RTX 5090 (5 s clip, 124 frames)."
+    "RELAY HIRES, example 8 of 8: example 4 with the H3 Fast Tail Sampler for pass 1.\n\nPass 1 runs the H3 Fast Tail Sampler instead of KSamplerSelect euler: the 12 euler steps where H3 decides the take (sigma >= 0.79) exactly as before, then 4 2nd-order steps for the smooth tail instead of 8. Pass 1 is ~20% faster with the same take, detail and soundtrack (the audio comes out ~0.5 dB louder, closer to a fully converged finish). De-rope, FaceDetail and the relay keep their own samplers. Keep BasicScheduler beta57 20.\n\nAnime Cadence puts the clip on 2s/3s holds like hand-drawn anime. The relay renders the frames before Cadence (so the face tiles stay on their frames), and Hold Transfer copies the 0.5 MP holds onto the 1920 frames; with its `source` input each hold shows the drawing Cadence picked. Never re-run Anime Cadence after hires.\n\nSet the pass-1 size, hires scale and prompt in the blue SETTINGS group. Needs: ComfyUI-H3-AnimeCadence, ComfyUI-H3-FaceDetail, ComfyUI-H3-FastDerope, ComfyUI-H3-RelayHires, ComfyUI-H3-ResCascade, ComfyUI-MAINodes, ComfyUI-VideoHelperSuite, comfyui_essentials. Models: MiniMax H3 (int8 DiT, text encoder, fp16 + int8 video VAEs, audio VAE), taeh3, the DMAD 4-step turbo LoRA, FaceDetail's anime face detector (see its README).\n\nTested: 175 s end to end on an RTX 5090 (5 s clip, 124 frames).\n\nUPDATED (v0.4): Pass 1 now adds BlockSparseAttention (sol-attn, start_percent=0.76) after H3FastTailSampler (-25% to -29% faster, exact same take & audio), and the 1920 Relay step uses sol-attn with window=0 (faster, sharper, and steadier than window 4). Requires comfy-kitchen >= 0.2.41."
    ]
+  },
+  {
+   "id": 73,
+   "type": "BlockSparseAttention",
+   "pos": [
+    1040,
+    -170
+   ],
+   "size": [
+    340,
+    210
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 134
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      12,
+      14
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "BlockSparseAttention"
+   },
+   "widgets_values": [
+    "sol-attn",
+    1.3,
+    0.76,
+    1.0,
+    "",
+    12288,
+    256,
+    "exact_kv_and_rows",
+    false
+   ],
+   "title": "SOL-ATTN PASS 1 TAIL (0.76 -> same take, faster)"
+  },
+  {
+   "id": 74,
+   "type": "BlockSparseAttention",
+   "pos": [
+    1540,
+    1002
+   ],
+   "size": [
+    340,
+    210
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 135
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      127
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "BlockSparseAttention"
+   },
+   "widgets_values": [
+    "sol-attn",
+    1.3,
+    0.0,
+    1.0,
+    "",
+    12288,
+    256,
+    "exact_kv_and_rows",
+    false
+   ],
+   "title": "SOL-ATTN RELAY 1920 (replaces window 4)"
   }
  ],
  "links": [
@@ -3608,7 +3700,7 @@
   ],
   [
    12,
-   13,
+   73,
    0,
    15,
    0,
@@ -3624,7 +3716,7 @@
   ],
   [
    14,
-   13,
+   73,
    0,
    19,
    0,
@@ -4528,7 +4620,7 @@
   ],
   [
    127,
-   64,
+   74,
    0,
    71,
    0,
@@ -4581,6 +4673,22 @@
    71,
    6,
    "INT"
+  ],
+  [
+   134,
+   13,
+   0,
+   73,
+   0,
+   "MODEL"
+  ],
+  [
+   135,
+   64,
+   0,
+   74,
+   0,
+   "MODEL"
   ]
  ],
  "groups": [

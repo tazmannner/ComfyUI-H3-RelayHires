@@ -1,7 +1,30 @@
 # H3 Relay Hires
 
-Render a MiniMax H3 take small, finish it at 1920x1088: **about half the time of an upscaled 1 MP render and a quarter
-of a native 1920 render**, keeping the take you previewed and its audio. Built for 2D anime.
+Render MiniMax H3 at **0.5 MP** (fastest, ~87–94 s) or **1.0 MP** (best overall quality, ~125 s, **-39% faster** than old 1 MP with zero turbo LoRA) and finish at **1920×1088** keeping your previewed take and audio. Built for 2D anime.
+
+## Which route should I use? (0.5 MP Relay vs 1.0 MP RelayVSR)
+
+[![Base H3 train platform: 0.5 MP Flagship (94 s) vs 1.0 MP Flagship (126 s)](assets/train_v7_base_05mp_vs_1mp.webp)](assets/train_v7_base_05mp_vs_1mp.mp4)
+
+*Plain base H3 (no LoRA), seed 7, Japanese dialogue + cut at 1.5 s. Left: **0.5 MP Flagship** (`94 s`, `animesr_v1 + Sol-Attn DMAD`). Right: **1.0 MP Flagship** (`126 s`, `RelayVSR x2 d=0.75`). Both finished with `Anime Cadence v2 (follow)` + `Anime Satsuei Finish`. Click for full audio + 0.5× slow-mo.*
+
+[![Frieren LoRA train platform: 0.5 MP Flagship (96 s) vs 1.0 MP Flagship (126 s)](assets/train_v7_frieren_05mp_vs_1mp.webp)](assets/train_v7_frieren_05mp_vs_1mp.mp4)
+
+*Same prompt & seed with a Frieren style LoRA (`step 4200`). Notice the thinner lines (`3.09 px` vs `4.10 px`) and grid-free sky (`g16 = 0.994`) on the 1.0 MP route for only +30 s. Click for full audio + 0.5× slow-mo.*
+
+| Route | Workflows | 5 s / 10 s Time (RTX 5090, no turbo LoRA) | Best For | Why It Wins Here |
+|---|---|---|---|---|
+| **0.5 MP (`960×544`) → `H3RelayHires` (`animesr_v1` + 1 DMAD `Sol-Attn`)** | [`5`](example_workflows/5_relay_hires_fast_tail.json)–[`8`](example_workflows/8_relay_hires_derope_facedetail_cadence_fast_tail.json) | **~87–94 s** / **~190 s** | Fastest iteration, rapid take-hunting, long 10–15 s clips | At 0.5 MP, H3 draws lines 2× too thick and wide faces lack eye anatomy. `animesr_v1` thins lines (`2.78 px`) and 1 DMAD step redraws crisp wide faces where pure SR stays smudgy. |
+| **1.0 MP (`1344×768`) → `RelayVSR x2 (d=0.75)` → `1920×1088`** | [`9`](example_workflows/9_1mp_fast_tail_sol_relayvsr.json)–[`10`](example_workflows/10_1mp_fast_tail_sol_relayvsr_cadence_satsuei.json) | **~118–126 s** / **~312 s** *(was 512 s, **-39%**)* | **Best overall 2D anime quality** (hero shots, fights, LoRAs, Ref2VA) | 1 MP Pass 1 already has sharper acting/eyes and thinner lines; `FastTail16 + Sol-Attn (0.76)` cuts Pass 1 by ~29% with zero take drift, and `RelayVSR d=0.75` upscales in 8–23 s with zero 16-px sky grid. |
+
+> **Why `animesr_v1` stays default on 0.5 MP (don't swap it for RelayVSR at 0.5 MP):** Tested head-to-head on identical 0.5 MP latents at `sigma=0.60`, `animesr_v1 + DMAD` gave the thinnest authentic anime lines (`2.78 px`, `lap=151`), while `RelayVSR + DMAD` thickened lines to `3.42 px` and `RelayVSR` alone left small wide-shot faces smudgy. Keep **`animesr_v1 + DMAD`** for 0.5 MP and **`RelayVSR x2 (d=0.75)`** for 1 MP!
+
+### Free Pass-1 & Relay Speedup: `FastTail16 + BlockSparseAttention (sol-attn)`
+ComfyUI core (`comfy-kitchen >= 0.2.41`) ships MiniMax-H3-native **`BlockSparseAttention` (`sol-attn`)**:
+- **In Pass 1 (`start_percent = 0.76`, `tau = 1.3`, `extra_tokens = 256`, `sink_conditioning = exact_kv_and_rows`):** Keeps the first 12 chaotic decision steps (`sigma >= 0.79`) 100% dense and runs only the 4 smooth `H3FastTailSampler` tail steps sparse. Cuts **25–29% off 1 MP Pass 1** (5 s: `154 s → 109.5 s`; 10 s: `401 s → 281 s`, saving **2 full minutes**) with the exact same take (`27.5–30.8 dB` PSNR) and audio (`0.96–0.99` corr). *Do not lower `start_percent` below `0.76` (e.g. `0.20` changes the take).*
+- **In 1920 Relay (`start_percent = 0.0`, `window = 0`):** Faster, sharper, and steadier than `window = 4 + anchor_stride = 8` with zero window-boundary flicker and bit-identical audio (`1.000`).
+
+---
 
 [![Re:Zero-style close-up: native 1920, 1 MP + latent upscale + refine, Relay Hires, Relay Hires with the Fast Tail Sampler](assets/rezero_four_routes.webp)](assets/rezero_four_routes.mp4)
 
@@ -257,10 +280,12 @@ megapixels, 0.5 MP), the hires scale (2.0) and one prompt box; each saves the 0.
 | [`2_relay_hires_derope.json`](example_workflows/2_relay_hires_derope.json) | Fast De-rope: smeared fast motion comes back as clean drawings on 2s before the relay | 130 s | FastDerope, MAINodes |
 | [`3_relay_hires_derope_facedetail.json`](example_workflows/3_relay_hires_derope_facedetail.json) | + FaceDetail: small faces redrawn at 0.5 MP; its face tiles are stitched again onto the 1920 frames, so the final keeps the preview's faces | 183 s | + FaceDetail, ResCascade |
 | [`4_relay_hires_derope_facedetail_cadence.json`](example_workflows/4_relay_hires_derope_facedetail_cadence.json) | + Anime Cadence: 2s/3s holds, carried to 1920 by Hold Transfer | 187 s | + AnimeCadence |
-| [`5_relay_hires_fast_tail.json`](example_workflows/5_relay_hires_fast_tail.json) | 1 with the H3 Fast Tail Sampler in pass 1 | 99 s\*\* | as 1 |
-| [`6_relay_hires_derope_fast_tail.json`](example_workflows/6_relay_hires_derope_fast_tail.json) | 2 with the H3 Fast Tail Sampler in pass 1 | 118 s\*\* | as 2 |
-| [`7_relay_hires_derope_facedetail_fast_tail.json`](example_workflows/7_relay_hires_derope_facedetail_fast_tail.json) | 3 with the H3 Fast Tail Sampler in pass 1 | 171 s\*\* | as 3 |
-| [`8_relay_hires_derope_facedetail_cadence_fast_tail.json`](example_workflows/8_relay_hires_derope_facedetail_cadence_fast_tail.json) | 4 with the H3 Fast Tail Sampler in pass 1 | 175 s\*\* | as 4 |
+| [`5_relay_hires_fast_tail.json`](example_workflows/5_relay_hires_fast_tail.json) | 1 with **Fast Tail + Sol-Attn (0.76)** in pass 1 and **Sol-Attn (window 0)** in 1920 Relay | ~87 s | as 1, + `comfy-kitchen >= 0.2.41` |
+| [`6_relay_hires_derope_fast_tail.json`](example_workflows/6_relay_hires_derope_fast_tail.json) | 2 with **Fast Tail + Sol-Attn** in pass 1 and Relay | ~106 s | as 2, + `comfy-kitchen >= 0.2.41` |
+| [`7_relay_hires_derope_facedetail_fast_tail.json`](example_workflows/7_relay_hires_derope_facedetail_fast_tail.json) | 3 with **Fast Tail + Sol-Attn** in pass 1 and Relay | ~159 s | as 3, + `comfy-kitchen >= 0.2.41` |
+| [`8_relay_hires_derope_facedetail_cadence_fast_tail.json`](example_workflows/8_relay_hires_derope_facedetail_cadence_fast_tail.json) | 4 with **Fast Tail + Sol-Attn** in pass 1 and Relay | ~163 s | as 4, + `comfy-kitchen >= 0.2.41` |
+| [`9_1mp_fast_tail_sol_relayvsr.json`](example_workflows/9_1mp_fast_tail_sol_relayvsr.json) | **NEW 1 MP Flagship:** 1 MP (`1344×768`) **Fast Tail + Sol-Attn (0.76)** → **RelayVSR x2 (`d=0.75`)** → `1920×1088` | **~118 s** | `comfy-kitchen >= 0.2.41`, LightX2V `relayvsr_x2`, Sol-H3 VAE |
+| [`10_1mp_fast_tail_sol_relayvsr_cadence_satsuei.json`](example_workflows/10_1mp_fast_tail_sol_relayvsr_cadence_satsuei.json) | **NEW 1 MP Full Anime Flagship:** 9 + **Anime Cadence v2 (`camera=follow`)** + **Anime Satsuei Finish** | **~125 s** | as 9, + updated [AnimeCadence](https://github.com/tazmannner/ComfyUI-H3-AnimeCadence) |
 | [`1_B_relay_hires_PIKA6STEP.json`](example_workflows/1_B_relay_hires_PIKA6STEP.json) | 1 with Pika H3 Flex in pass 1 (6 steps, its own take) | 66 s\*\* | as 1, + the Pika H3 Flex fl2va LoRA |
 | [`4_B_relay_hires_derope_facedetail_cadence_PIKA6STEP.json`](example_workflows/4_B_relay_hires_derope_facedetail_cadence_PIKA6STEP.json) | 4 with Pika H3 Flex in pass 1 (6 steps, its own take) | 143 s\*\* | as 4, + the Pika H3 Flex fl2va LoRA |
 | [`4_relay_hires_derope_facedetail_cadence_SOLVAE.json`](example_workflows/4_relay_hires_derope_facedetail_cadence_SOLVAE.json) | 4 with the Sol-H3 VAE assisting the 1920 encode and doing the decode: next to no 4-frame brightness flicker, crisper | 182 s | as 4, + the Sol-H3 int8 VAE |
