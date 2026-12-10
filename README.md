@@ -46,9 +46,17 @@ MiniMax H3 is remarkably strong at composition, acting, and synced audio, but ou
 
 ### Complete 1.0 MP Full-Stack Action Showcases (`+FastDerope +FaceDetail +RelayVSR +Cadence v2 +Satsuei`)
 
-![Full 1 MP Showcase: Vespa House, Sword Charge, Bunny Missile Kiosk, and 10s Kung Fu Beach Resort Fight](assets/full_1mp_showcase_sheet.jpg)
+*All four play inline as animated WebPs — click any clip for the full-audio MP4. Each example highlights how the 6 stages work together on real H3 stress tests (zero turbo LoRA in Pass 1):*
 
-![10s Casino Blackjack Dealer Full 1 MP Showcase](assets/casino_dealer_10s_sheet.jpg)
+| **Vespa House (`5 s` · Golden Boy LoRA · `205 s`)** | **Bunny Rocket Cuts2 (`5 s` · Edgerunners LoRA · `228 s`)** |
+| :---: | :---: |
+| [![Vespa House 1MP Full Stack](assets/showcase_1mp_vespa_house.webp)](assets/showcase_1mp_vespa_house.mp4) | [![Bunny Rocket Cuts2 1MP Full Stack](assets/showcase_1mp_rocket_cuts2.webp)](assets/showcase_1mp_rocket_cuts2.mp4) |
+| **`FastDerope (thr=0.035)`** catches both the Vespa flyby and her localized sprint past the static house with zero melt; **`FaceDetail`** sharpens her distant face (87 frames); **`Cadence v2`** holds crisp 2s cels. | **`FastDerope`** un-smears all 124 high-speed frames (crisp missile rivets & kiosk splinters); **`Cadence v2`** locks all 5 hard cuts; **`Satsuei`** blooms the rocket exhaust and impact flash. |
+
+| **Kung Fu Beach Resort Fight (`10 s` · Base H3 · `536 s`)** | **Casino Blackjack Dealer (`10 s` · Base H3 · `516 s`)** |
+| :---: | :---: |
+| [![Kung Fu Beach Resort Fight 1MP Full Stack](assets/showcase_1mp_kungfu_beach.webp)](assets/showcase_1mp_kungfu_beach.mp4) | [![Casino Blackjack Dealer 1MP Full Stack](assets/showcase_1mp_casino_dealer.webp)](assets/showcase_1mp_casino_dealer.mp4) |
+| Plain base H3, 5 cuts: **`FastDerope`** keeps mid-air leaps, ducking dodges, and backflips smear-free; **`FaceDetail`** keeps wide fighting faces sharp; **`RelayVSR`** keeps the sky grid-free. | Fast 360° spin & card throws stay crisp via **`FastDerope (thr=0.05)`**; **`Cadence v2`** locks all 5 cuts; **`Satsuei (bloom_threshold=0.85)`** softly blooms the warm chandeliers without hazing her skin. |
 
 ---
 
