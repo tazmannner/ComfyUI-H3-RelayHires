@@ -1,17 +1,17 @@
 {
- "last_node_id": 86,
- "last_link_id": 153,
+ "last_node_id": 88,
+ "last_link_id": 155,
  "nodes": [
   {
    "id": 1,
    "type": "ResolutionSelector",
    "pos": [
-    100,
-    -760
+    60,
+    -800
    ],
    "size": [
-    320,
-    130
+    340,
+    140
    ],
    "flags": {},
    "order": 0,
@@ -57,12 +57,12 @@
    "id": 2,
    "type": "PrimitiveFloat",
    "pos": [
-    100,
-    -590
+    60,
+    -620
    ],
    "size": [
-    320,
-    60
+    340,
+    80
    ],
    "flags": {},
    "order": 0,
@@ -90,8 +90,8 @@
    "id": 3,
    "type": "SimpleMath+",
    "pos": [
-    460,
-    -760
+    440,
+    -800
    ],
    "size": [
     300,
@@ -136,8 +136,8 @@
    "id": 4,
    "type": "SimpleMath+",
    "pos": [
-    460,
-    -620
+    440,
+    -650
    ],
    "size": [
     300,
@@ -182,11 +182,11 @@
    "id": 5,
    "type": "PrimitiveStringMultiline",
    "pos": [
-    800,
-    -760
+    780,
+    -800
    ],
    "size": [
-    700,
+    720,
     420
    ],
    "flags": {},
@@ -217,7 +217,7 @@
    "type": "UNETLoader",
    "pos": [
     60,
-    576
+    60
    ],
    "size": [
     380,
@@ -249,7 +249,7 @@
    "type": "CLIPLoader",
    "pos": [
     60,
-    748
+    228
    ],
    "size": [
     380,
@@ -284,7 +284,7 @@
    "type": "VAELoader",
    "pos": [
     60,
-    946
+    422
    ],
    "size": [
     380,
@@ -317,7 +317,7 @@
    "type": "VAELoader",
    "pos": [
     60,
-    1092
+    564
    ],
    "size": [
     380,
@@ -351,7 +351,7 @@
    "type": "VAELoader",
    "pos": [
     60,
-    1238
+    706
    ],
    "size": [
     380,
@@ -384,7 +384,7 @@
    "type": "FastDeropeTAELoader",
    "pos": [
     60,
-    1384
+    848
    ],
    "size": [
     380,
@@ -417,8 +417,8 @@
    "id": 12,
    "type": "ModelAttentionBackend",
    "pos": [
-    480,
-    456
+    600,
+    80
    ],
    "size": [
     380,
@@ -439,9 +439,7 @@
      "name": "model",
      "type": "MODEL",
      "links": [
-      6,
-      35,
-      87
+      154
      ]
     }
    ],
@@ -456,8 +454,8 @@
    "id": 13,
    "type": "MiniMaxH3SigmaShift",
    "pos": [
-    900,
-    60
+    1040,
+    80
    ],
    "size": [
     380,
@@ -494,8 +492,8 @@
    "id": 14,
    "type": "MiniMaxH3ImageToVideo",
    "pos": [
-    480,
-    628
+    600,
+    260
    ],
    "size": [
     380,
@@ -580,8 +578,8 @@
    "id": 15,
    "type": "BasicGuider",
    "pos": [
-    1320,
-    60
+    1480,
+    80
    ],
    "size": [
     380,
@@ -621,7 +619,7 @@
    "type": "RandomNoise",
    "pos": [
     60,
-    1530
+    990
    ],
    "size": [
     380,
@@ -653,7 +651,7 @@
    "type": "KSamplerSelect",
    "pos": [
     60,
-    1702
+    1158
    ],
    "size": [
     380,
@@ -684,7 +682,7 @@
    "type": "H3FastTailSampler",
    "pos": [
     60,
-    1848
+    1300
    ],
    "size": [
     380,
@@ -717,8 +715,8 @@
    "id": 19,
    "type": "BasicScheduler",
    "pos": [
-    1320,
-    232
+    1480,
+    260
    ],
    "size": [
     380,
@@ -751,14 +749,14 @@
     20,
     1.0
    ],
-   "title": "PASS 1: Pika's 6 sigmas (keep the 12/3 sigma shift in the model path)"
+   "title": "PASS 1: beta57 20 sigmas (FastTail compresses to 16 steps)"
   },
   {
    "id": 20,
    "type": "SamplerCustomAdvanced",
    "pos": [
-    1740,
-    60
+    1920,
+    80
    ],
    "size": [
     380,
@@ -815,14 +813,14 @@
     "Node name for S&R": "SamplerCustomAdvanced"
    },
    "widgets_values": [],
-   "title": "PASS 1 at 0.5 MP: decides layout, acting, audio"
+   "title": "PASS 1 at 1.0 MP (1344x768): decides layout, acting, audio"
   },
   {
    "id": 21,
    "type": "H3JerkOracle",
    "pos": [
-    2160,
-    60
+    2900,
+    80
    ],
    "size": [
     380,
@@ -897,8 +895,8 @@
    "id": 22,
    "type": "VAEDecode",
    "pos": [
-    2160,
-    570
+    2360,
+    80
    ],
    "size": [
     380,
@@ -937,8 +935,8 @@
    "id": 23,
    "type": "VAEEncode",
    "pos": [
-    3420,
-    60
+    4220,
+    80
    ],
    "size": [
     380,
@@ -977,8 +975,8 @@
    "id": 24,
    "type": "H3V2VInit",
    "pos": [
-    4260,
-    60
+    5100,
+    80
    ],
    "size": [
     380,
@@ -1038,8 +1036,8 @@
    "id": 25,
    "type": "MiniMaxH3ImageToVideo",
    "pos": [
-    3840,
-    60
+    4660,
+    80
    ],
    "size": [
     380,
@@ -1130,8 +1128,8 @@
    "id": 26,
    "type": "LoraLoaderModelOnly",
    "pos": [
-    900,
-    258
+    2900,
+    590
    ],
    "size": [
     380,
@@ -1169,8 +1167,8 @@
    "id": 27,
    "type": "MiniMaxH3SigmaShift",
    "pos": [
-    1320,
-    456
+    2900,
+    790
    ],
    "size": [
     380,
@@ -1207,8 +1205,8 @@
    "id": 28,
    "type": "FastDeropeWindowAttention",
    "pos": [
-    1740,
-    310
+    2900,
+    990
    ],
    "size": [
     380,
@@ -1250,8 +1248,8 @@
    "id": 29,
    "type": "BasicGuider",
    "pos": [
-    4260,
-    544
+    5100,
+    560
    ],
    "size": [
     380,
@@ -1291,7 +1289,7 @@
    "type": "ManualSigmas",
    "pos": [
     60,
-    2046
+    1494
    ],
    "size": [
     380,
@@ -1323,7 +1321,7 @@
    "type": "RandomNoise",
    "pos": [
     60,
-    2192
+    1636
    ],
    "size": [
     380,
@@ -1354,8 +1352,8 @@
    "id": 32,
    "type": "SamplerCustomAdvanced",
    "pos": [
-    4680,
-    60
+    5540,
+    80
    ],
    "size": [
     380,
@@ -1415,8 +1413,8 @@
    "id": 33,
    "type": "VAEDecode",
    "pos": [
-    5100,
-    60
+    5980,
+    80
    ],
    "size": [
     380,
@@ -1455,8 +1453,8 @@
    "id": 34,
    "type": "FastDeropeDrawingRecover",
    "pos": [
-    5520,
-    60
+    6420,
+    80
    ],
    "size": [
     380,
@@ -1496,8 +1494,8 @@
    "id": 35,
    "type": "VAEDecodeAudio",
    "pos": [
-    2160,
-    742
+    2360,
+    250
    ],
    "size": [
     380,
@@ -1540,8 +1538,8 @@
    "id": 37,
    "type": "VHS_VideoCombine",
    "pos": [
-    9720,
-    60
+    2360,
+    590
    ],
    "size": [
     380,
@@ -1605,8 +1603,8 @@
    "id": 38,
    "type": "VAEDecode",
    "pos": [
-    2160,
-    914
+    2360,
+    420
    ],
    "size": [
     380,
@@ -1649,8 +1647,8 @@
    "id": 39,
    "type": "FastDeropeMotionGate",
    "pos": [
-    2580,
-    60
+    3340,
+    80
    ],
    "size": [
     380,
@@ -1732,8 +1730,8 @@
    "id": 40,
    "type": "ImageFromBatch",
    "pos": [
-    3000,
-    60
+    3780,
+    80
    ],
    "size": [
     380,
@@ -1778,8 +1776,8 @@
    "id": 41,
    "type": "FastDeropeSegmentSplice",
    "pos": [
-    5940,
-    60
+    6860,
+    80
    ],
    "size": [
     380,
@@ -1830,8 +1828,8 @@
    "id": 42,
    "type": "FastDeropeDrawingSmear",
    "pos": [
-    3000,
-    284
+    3780,
+    310
    ],
    "size": [
     380,
@@ -1904,8 +1902,8 @@
    "id": 43,
    "type": "FastDeropeFreezeMask",
    "pos": [
-    3420,
-    232
+    4220,
+    250
    ],
    "size": [
     380,
@@ -1952,8 +1950,8 @@
    "id": 44,
    "type": "H3FaceAtlas",
    "pos": [
-    6360,
-    60
+    7420,
+    80
    ],
    "size": [
     380,
@@ -2041,8 +2039,8 @@
    "id": 45,
    "type": "H3FaceAtlasCompact",
    "pos": [
-    6780,
-    60
+    7860,
+    80
    ],
    "size": [
     380,
@@ -2128,8 +2126,8 @@
    "id": 46,
    "type": "VAEEncode",
    "pos": [
-    7200,
-    60
+    8300,
+    80
    ],
    "size": [
     380,
@@ -2168,8 +2166,8 @@
    "id": 47,
    "type": "VAEEncodeAudio",
    "pos": [
-    7200,
-    232
+    8300,
+    250
    ],
    "size": [
     380,
@@ -2208,8 +2206,8 @@
    "id": 48,
    "type": "H3V2VInit",
    "pos": [
-    7620,
-    60
+    8740,
+    80
    ],
    "size": [
     380,
@@ -2270,8 +2268,8 @@
    "id": 49,
    "type": "MiniMaxH3ImageToVideo",
    "pos": [
-    7200,
-    404
+    8300,
+    420
    ],
    "size": [
     380,
@@ -2362,8 +2360,8 @@
    "id": 50,
    "type": "LoraLoaderModelOnly",
    "pos": [
-    900,
-    456
+    7420,
+    540
    ],
    "size": [
     380,
@@ -2400,8 +2398,8 @@
    "id": 51,
    "type": "MiniMaxH3SigmaShift",
    "pos": [
-    1320,
-    654
+    7420,
+    740
    ],
    "size": [
     380,
@@ -2438,8 +2436,8 @@
    "id": 52,
    "type": "FastDeropeWindowAttention",
    "pos": [
-    1740,
-    612
+    7420,
+    940
    ],
    "size": [
     380,
@@ -2481,8 +2479,8 @@
    "id": 53,
    "type": "BasicGuider",
    "pos": [
-    7620,
-    544
+    8740,
+    560
    ],
    "size": [
     380,
@@ -2522,7 +2520,7 @@
    "type": "RandomNoise",
    "pos": [
     60,
-    2364
+    1804
    ],
    "size": [
     380,
@@ -2554,7 +2552,7 @@
    "type": "KSamplerSelect",
    "pos": [
     60,
-    2536
+    1972
    ],
    "size": [
     380,
@@ -2584,8 +2582,8 @@
    "id": 56,
    "type": "H3FaceAtlasSigmas",
    "pos": [
-    6780,
-    336
+    7860,
+    360
    ],
    "size": [
     380,
@@ -2636,8 +2634,8 @@
    "id": 57,
    "type": "SamplerCustomAdvanced",
    "pos": [
-    8040,
-    60
+    9180,
+    80
    ],
    "size": [
     380,
@@ -2697,8 +2695,8 @@
    "id": 58,
    "type": "H3FaceAtlasDecode",
    "pos": [
-    8460,
-    60
+    9620,
+    80
    ],
    "size": [
     380,
@@ -2743,8 +2741,8 @@
    "id": 59,
    "type": "H3FaceAtlasStitch",
    "pos": [
-    8880,
-    60
+    10060,
+    80
    ],
    "size": [
     380,
@@ -2797,8 +2795,8 @@
    "id": 60,
    "type": "FastDeropeRetimePrompt",
    "pos": [
-    3420,
-    456
+    4220,
+    470
    ],
    "size": [
     380,
@@ -2853,8 +2851,8 @@
    "id": 61,
    "type": "H3AudioSmear",
    "pos": [
-    3420,
-    706
+    4220,
+    720
    ],
    "size": [
     380,
@@ -2899,8 +2897,8 @@
    "id": 62,
    "type": "VAEEncodeAudio",
    "pos": [
-    3840,
-    492
+    4660,
+    510
    ],
    "size": [
     380,
@@ -2939,12 +2937,12 @@
    "id": 70,
    "type": "VHS_VideoCombine",
    "pos": [
-    12090,
-    -150
+    13365,
+    80
    ],
    "size": [
     380,
-    392
+    410
    ],
    "flags": {},
    "order": 27,
@@ -3004,8 +3002,8 @@
    "id": 72,
    "type": "Note",
    "pos": [
-    -560,
-    -760
+    -620,
+    -800
    ],
    "size": [
     600,
@@ -3026,7 +3024,7 @@
    "type": "BlockSparseAttention",
    "pos": [
     1040,
-    -170
+    280
    ],
    "size": [
     340,
@@ -3072,12 +3070,12 @@
    "id": 75,
    "type": "UNETLoader",
    "pos": [
-    9300,
-    60
+    10620,
+    80
    ],
    "size": [
-    380,
-    82
+    340,
+    120
    ],
    "flags": {},
    "order": 0,
@@ -3107,12 +3105,12 @@
    "id": 76,
    "type": "VAELoader",
    "pos": [
-    9300,
-    180
+    10620,
+    236
    ],
    "size": [
-    380,
-    58
+    340,
+    110
    ],
    "flags": {},
    "order": 0,
@@ -3139,12 +3137,12 @@
    "id": 77,
    "type": "RelayVSRConditioning",
    "pos": [
-    9730,
-    -150
+    11010,
+    80
    ],
    "size": [
-    260,
-    66
+    310,
+    115
    ],
    "flags": {},
    "order": 8,
@@ -3186,12 +3184,12 @@
    "id": 78,
    "type": "BasicGuider",
    "pos": [
-    10040,
-    -150
+    11010,
+    236
    ],
    "size": [
-    240,
-    46
+    310,
+    110
    ],
    "flags": {},
    "order": 9,
@@ -3226,12 +3224,12 @@
    "id": 79,
    "type": "RandomNoise",
    "pos": [
-    9730,
-    -20
+    10620,
+    382
    ],
    "size": [
-    260,
-    82
+    340,
+    110
    ],
    "flags": {},
    "order": 0,
@@ -3258,12 +3256,12 @@
    "id": 80,
    "type": "KSamplerSelect",
    "pos": [
-    9730,
-    90
+    10620,
+    528
    ],
    "size": [
-    260,
-    58
+    340,
+    100
    ],
    "flags": {},
    "order": 0,
@@ -3289,12 +3287,12 @@
    "id": 81,
    "type": "BasicScheduler",
    "pos": [
-    10040,
-    -60
+    10620,
+    664
    ],
    "size": [
-    240,
-    106
+    340,
+    132
    ],
    "flags": {},
    "order": 9,
@@ -3328,12 +3326,12 @@
    "id": 82,
    "type": "SamplerCustomAdvanced",
    "pos": [
-    10330,
-    -150
+    11370,
+    80
    ],
    "size": [
-    260,
-    126
+    320,
+    176
    ],
    "flags": {},
    "order": 10,
@@ -3389,12 +3387,12 @@
    "id": 83,
    "type": "VSRDecode",
    "pos": [
-    10640,
-    -150
+    11740,
+    80
    ],
    "size": [
-    260,
-    98
+    320,
+    146
    ],
    "flags": {},
    "order": 11,
@@ -3437,12 +3435,12 @@
    "id": 84,
    "type": "ImageScale",
    "pos": [
-    10950,
-    -150
+    12110,
+    80
    ],
    "size": [
-    280,
-    130
+    320,
+    196
    ],
    "flags": {},
    "order": 12,
@@ -3478,12 +3476,12 @@
    "id": 85,
    "type": "AnimeCadence",
    "pos": [
-    11280,
-    -150
+    12585,
+    80
    ],
    "size": [
-    380,
-    260
+    340,
+    250
    ],
    "flags": {},
    "order": 13,
@@ -3538,12 +3536,12 @@
    "id": 86,
    "type": "AnimeSatsueiFinish",
    "pos": [
-    11710,
-    -150
+    12975,
+    80
    ],
    "size": [
-    360,
-    210
+    340,
+    230
    ],
    "flags": {},
    "order": 14,
@@ -3577,6 +3575,90 @@
     "fixed"
    ],
    "title": "Anime Satsuei Finish (Ink + Bloom + Grain)"
+  },
+  {
+   "id": 87,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    600,
+    660
+   ],
+   "size": [
+    380,
+    118
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 154
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      155
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "your_anime_style_lora.safetensors",
+    1.0
+   ],
+   "title": "OPTIONAL STYLE LoRA (Ctrl+B to enable \u2014 applies everywhere)",
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 88,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    600,
+    814
+   ],
+   "size": [
+    380,
+    118
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 4,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 155
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      6,
+      35,
+      87
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "your_character_lora.safetensors",
+    1.0
+   ],
+   "title": "OPTIONAL CHARACTER LoRA (Ctrl+B to enable \u2014 applies everywhere)",
+   "color": "#432",
+   "bgcolor": "#653"
   }
  ],
  "links": [
@@ -3622,7 +3704,7 @@
   ],
   [
    6,
-   12,
+   88,
    0,
    13,
    0,
@@ -3854,7 +3936,7 @@
   ],
   [
    35,
-   12,
+   88,
    0,
    26,
    0,
@@ -4254,7 +4336,7 @@
   ],
   [
    87,
-   12,
+   88,
    0,
    50,
    0,
@@ -4603,18 +4685,106 @@
    70,
    0,
    "IMAGE"
+  ],
+  [
+   154,
+   12,
+   0,
+   87,
+   0,
+   "MODEL"
+  ],
+  [
+   155,
+   87,
+   0,
+   88,
+   0,
+   "MODEL"
   ]
  ],
  "groups": [
   {
-   "title": "SETTINGS \u2014 set size and prompt here",
+   "title": "SETTINGS \u2014 size, scale & prompt",
    "bounding": [
-    80,
-    -820,
-    1440,
-    520
+    15,
+    -875,
+    1530,
+    540
    ],
    "color": "#3f789e",
+   "font_size": 28,
+   "flags": {}
+  },
+  {
+   "title": "0. MODELS & LOADERS",
+   "bounding": [
+    15,
+    -15,
+    470,
+    2138
+   ],
+   "color": "#4a5568",
+   "font_size": 28,
+   "flags": {}
+  },
+  {
+   "title": "1. PASS 1 PREVIEW (approve take here first!)",
+   "bounding": [
+    555,
+    5,
+    2230,
+    1022
+   ],
+   "color": "#2f7d4b",
+   "font_size": 28,
+   "flags": {}
+  },
+  {
+   "title": "2. FAST DE-ROPE (un-smears fast motion; auto-skips calm)",
+   "bounding": [
+    2855,
+    5,
+    4430,
+    1292
+   ],
+   "color": "#8a3c3c",
+   "font_size": 28,
+   "flags": {}
+  },
+  {
+   "title": "3. FACEDETAIL (sharpens distant faces; auto-skips close-ups)",
+   "bounding": [
+    7375,
+    5,
+    3110,
+    1242
+   ],
+   "color": "#5b4c9a",
+   "font_size": 28,
+   "flags": {}
+  },
+  {
+   "title": "4. UPSCALE: RelayVSR x2 (d=0.75) -> 1920x1088",
+   "bounding": [
+    10575,
+    5,
+    1900,
+    836
+   ],
+   "color": "#9a762c",
+   "font_size": 28,
+   "flags": {}
+  },
+  {
+   "title": "5. ANIME CADENCE V2 + SATSUEI FINISH -> FINAL 1920",
+   "bounding": [
+    12540,
+    5,
+    1250,
+    530
+   ],
+   "color": "#2a7b76",
    "font_size": 28,
    "flags": {}
   }

@@ -62,11 +62,16 @@ MiniMax H3 is remarkably strong at composition, acting, and synced audio, but ou
 
 ## Workflows (Cleanly Organized by Route)
 
+![1.0 MP Recommended Full-Stack ComfyUI Layout](assets/workflow_1mp_full_overview.png)
+
+*All four Recommended Full-Stack workflows are organized into **7 non-overlapping color-coded ComfyUI groups** (`SETTINGS`, `0. Models & Loaders`, `1. Pass 1 Preview`, `2. Fast De-Rope`, `3. FaceDetail`, `4. Upscale`, `5. Anime Cadence v2 + Satsuei -> Final 1920`). Right-click Groups **2–5** → **Bypass Group Nodes** to approve Pass 1 fast, then un-bypass to finish straight from RAM cache. Every recommended full-stack workflow also includes **2 bypassed optional LoRA slots** (`Ctrl+B` to enable style/character LoRAs consistently across all stages).*
+
 ### 1. Recommended 1.0 MP Workflows — [`example_workflows/1mp/`](example_workflows/1mp/)
 
 | Workflow | What's Inside | Typical 5 s Time (RTX 5090) | Use When |
 | :--- | :--- | :--- | :--- |
-| ⭐ **[`1mp_RECOMMENDED_full_stack.json`](example_workflows/1mp/1mp_RECOMMENDED_full_stack.json)** | **Complete 1 MP Stack:** Pass 1 Preview (`FastTail16 + Sol-Attn 0.76`) + **`FastDerope (thr=0.05)`** + **`FaceDetail`** + **`RelayVSR x2 (d=0.75)`** + **`AnimeCadence v2 (follow)`** + **`AnimeSatsueiFinish`** | **~125 s** (calm) / **~180–215 s** (fast action) | **Default pick for best 2D anime quality** — handles both calm dialogue and high-speed action/wide faces automatically. |
+| ⭐ **[`1mp_RECOMMENDED_full_stack.json`](example_workflows/1mp/1mp_RECOMMENDED_full_stack.json)** | **Complete 1 MP Stack (FL2VA / T2VA):** Pass 1 Preview (`FastTail16 + Sol-Attn 0.76`) + 2 bypassed LoRA slots + **`FastDerope (thr=0.05)`** + **`FaceDetail`** + **`RelayVSR x2 (d=0.75)`** + **`AnimeCadence v2 (follow)`** + **`AnimeSatsueiFinish`** | **~125 s** (calm) / **~180–215 s** (fast action) | **Default pick for best 2D anime quality** — handles calm dialogue, fast action, and wide faces automatically. |
+| ⭐ **[`1mp_RECOMMENDED_ref2va_full_stack.json`](example_workflows/1mp/1mp_RECOMMENDED_ref2va_full_stack.json)** | **Complete 1 MP Ref2VA Stack (Character Sheets + Optional Voice Ref):** `minimax_h3_ref2va` + 2 bypassed LoRA slots + character sheet wired into **Pass 1, Fast De-Rope** *(with Pass-1 frame-0 `MiniMaxH3AddGuide` pin)*, and **FaceDetail** *(with Pass-1 context pin)* + **`RelayVSR x2 (d=0.75)`** + **`AnimeCadence v2`** + **`AnimeSatsueiFinish`** | **~135 s** (calm) / **~200–235 s** (fast action) | **Character-sheet / voice-ref scenes** — locks character identity through De-Rope and FaceDetail so fast motion and distant faces stay strictly on-model. |
 | [`1mp_fast_cadence_satsuei.json`](example_workflows/1mp/1mp_fast_cadence_satsuei.json) | `Pass 1 (FastTail16 + Sol-Attn)` → `RelayVSR x2 (d=0.75)` → `AnimeCadence v2 (follow)` → `AnimeSatsueiFinish` | **~125 s** | Calm dialogue & close-up shots where you want a lightweight graph without `FastDerope`/`FaceDetail`. |
 | [`1mp_fast_relayvsr_only.json`](example_workflows/1mp/1mp_fast_relayvsr_only.json) | Minimal `Pass 1 (FastTail16 + Sol-Attn)` → `RelayVSR x2 (d=0.75)` → `1920×1088` | **~118 s** | Raw 24 fps 1080p upscale with minimum dependencies. |
 
@@ -74,7 +79,8 @@ MiniMax H3 is remarkably strong at composition, acting, and synced audio, but ou
 
 | Workflow | What's Inside | Typical 5 s Time (RTX 5090) | Use When |
 | :--- | :--- | :--- | :--- |
-| ⭐ **[`0.5mp_RECOMMENDED_full_stack.json`](example_workflows/0.5mp/0.5mp_RECOMMENDED_full_stack.json)** | **Complete 0.5 MP Stack:** Pass 1 Preview (`FastTail16 + Sol-Attn 0.76`) + **`FastDerope (thr=0.05)`** + **`FaceDetail`** + **`H3RelayHires (animesr_v1 + Sol-Attn)`** + **`AnimeCadence v2 (follow)`** + **`AnimeSatsueiFinish`** | **~100 s** (calm) / **~165 s** (full action + faces) | **Default pick for fastest high-quality 0.5 MP → 1080p** full anime pipeline. |
+| ⭐ **[`0.5mp_RECOMMENDED_full_stack.json`](example_workflows/0.5mp/0.5mp_RECOMMENDED_full_stack.json)** | **Complete 0.5 MP Stack (FL2VA / T2VA):** Pass 1 Preview (`FastTail16 + Sol-Attn 0.76`) + 2 bypassed LoRA slots + **`FastDerope (thr=0.05)`** + **`FaceDetail`** + **`H3RelayHires (animesr_v1 + Sol-Attn)`** + **`AnimeCadence v2 (follow)`** + **`AnimeSatsueiFinish`** | **~100 s** (calm) / **~165 s** (full action + faces) | **Default pick for fastest high-quality 0.5 MP → 1080p** full anime pipeline. |
+| ⭐ **[`0.5mp_RECOMMENDED_ref2va_full_stack.json`](example_workflows/0.5mp/0.5mp_RECOMMENDED_ref2va_full_stack.json)** | **Complete 0.5 MP Ref2VA Stack (Character Sheets + Optional Voice Ref):** `minimax_h3_ref2va` + 2 bypassed LoRA slots + character sheet wired into **Pass 1, Fast De-Rope** *(+ Pass-1 frame-0 pin)*, **FaceDetail**, and **`H3RelayHires`** + **`AnimeCadence v2`** + **`AnimeSatsueiFinish`** | **~110 s** (calm) / **~180 s** (full action + faces) | **Fastest Ref2VA character-sheet → 1080p** route for rapid iteration or longer 10–15 s clips. |
 | [`0.5mp_fast_relay_only.json`](example_workflows/0.5mp/0.5mp_fast_relay_only.json) | `Pass 1 (FastTail16 + Sol-Attn)` → `H3RelayHires (animesr_v1 + Sol-Attn)` | **~87 s** | Fastest clean 20-step-equivalent take upscale. |
 | [`0.5mp_relay_derope.json`](example_workflows/0.5mp/0.5mp_relay_derope.json) | + `FastDerope` | **~106 s** | Fast action without `FaceDetail`. |
 | [`0.5mp_relay_derope_facedetail.json`](example_workflows/0.5mp/0.5mp_relay_derope_facedetail.json) | + `FastDerope` + `FaceDetail` | **~159 s** | Full action + faces without `AnimeCadence`/`Satsuei`. |
@@ -107,7 +113,7 @@ Older v1 workflows (`1`–`4`, `1_B`, `4_B_LOWRAM`, `4_SOLVAE`, `8`) are preserv
 ## Requirements
 
 - **ComfyUI** with **`comfy-kitchen >= 0.2.41`** (for native MiniMax H3 `BlockSparseAttention` / `sol-attn`).
-- **Base Models:** MiniMax H3 (`minimax_h3_fl2va_pruned_int8_convrot`, `qwen3vl_32b_minimax_h3_int8_convrot`, `minimax_h3_video_vae_fp16`, `minimax_h3_sol_vae_int8_convrot`, `minimax_h3_audio_vae_fp32`), `DMAD 4-step` LoRA, and `taeh3(1).safetensors`.
+- **Base Models:** MiniMax H3 (`minimax_h3_fl2va_pruned_int8_convrot` and/or `minimax_h3_ref2va_pruned_int8_convrot` for Ref2VA, `qwen3vl_32b_minimax_h3_int8_convrot`, `minimax_h3_video_vae_fp16`, `minimax_h3_sol_vae_int8_convrot`, `minimax_h3_audio_vae_fp32`), `DMAD 4-step` LoRA, and `taeh3(1).safetensors`.
 - **For `1mp/` workflows:** LightX2V `relayvsr_x2_lightx2v_int8_convrot.safetensors` + `relayvsr_flash_vae_x2_fp32.safetensors`.
 - **Companion Custom Node Packs (for the Recommended Full-Stack workflows):**
   - [ComfyUI-H3-FastDerope](https://github.com/tazmannner/ComfyUI-H3-FastDerope) + [ComfyUI-MAINodes](https://github.com/matlowai/ComfyUI-MAINodes)
