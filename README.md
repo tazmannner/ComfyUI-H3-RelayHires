@@ -6,7 +6,7 @@ Turn **MiniMax H3** renders into crisp, broadcast-style **1920×1088 2D anime** 
 
 ### Full Pipeline Breakdown Video (`3m 47s`)
 
-[![H3 Anime Pipeline Update Breakdown — click to watch with audio](assets/h3_anime_update_breakdown.jpg)](https://github.com/tazmannner/ComfyUI-H3-AnimeCadence/blob/main/assets/h3_anime_update_breakdown.mp4)
+[![H3 Anime Pipeline Update Breakdown — click to watch full 3m 47s video with audio](assets/h3_anime_update_breakdown_preview.webp)](https://github.com/tazmannner/ComfyUI-H3-AnimeCadence/blob/main/assets/h3_anime_update_breakdown.mp4)
 
 *Watch the full narrated walkthrough covering the 39% speedup, the 0.5 MP vs 1.0 MP ink-line lesson, Anime Cadence v2 + the 4-frame VAE lip-sync fix, and Anime Satsuei Finish.*
 
