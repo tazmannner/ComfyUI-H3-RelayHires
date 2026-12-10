@@ -1103,14 +1103,14 @@
   },
   {
    "id": 28,
-   "type": "VSRDecode",
+   "type": "H3VSRDecodeResize",
    "pos": [
     3830,
     80
    ],
    "size": [
-    260,
-    98
+    360,
+    180
    ],
    "flags": {},
    "order": 11,
@@ -1137,58 +1137,19 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      35
-     ]
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "VSRDecode"
-   },
-   "widgets_values": [
-    0.75
-   ],
-   "title": "VSR Decode (detail=0.75)"
-  },
-  {
-   "id": 29,
-   "type": "ImageScale",
-   "pos": [
-    4140,
-    80
-   ],
-   "size": [
-    280,
-    130
-   ],
-   "flags": {},
-   "order": 12,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "image",
-     "type": "IMAGE",
-     "link": 35
-    }
-   ],
-   "outputs": [
-    {
-     "name": "IMAGE",
-     "type": "IMAGE",
-     "links": [
       36
      ]
     }
    ],
    "properties": {
-    "Node name for S&R": "ImageScale"
+    "Node name for S&R": "H3VSRDecodeResize"
    },
    "widgets_values": [
-    "area",
+    0.75,
     1920,
-    1088,
-    "disabled"
+    1088
    ],
-   "title": "Area Scale -> 1920x1088"
+   "title": "H3 VSR Decode + Resize (d=0.75 -> 1920x1088, Low-RAM GPU)"
   },
   {
    "id": 30,
@@ -1655,16 +1616,8 @@
    "IMAGE"
   ],
   [
-   35,
-   28,
-   0,
-   29,
-   0,
-   "IMAGE"
-  ],
-  [
    36,
-   29,
+   28,
    0,
    30,
    0,

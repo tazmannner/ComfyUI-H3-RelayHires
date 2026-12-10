@@ -104,6 +104,7 @@ Older v1 workflows (`1`–`4`, `1_B`, `4_B_LOWRAM`, `4_SOLVAE`, `8`) are preserv
 | Node | Purpose |
 | :--- | :--- |
 | **H3 Relay Hires** | One-node 0.5 MP → 1920 hires relay (`animesr_v1` or optional `upscale_model` → `taeh3` encode → 1 DMAD step with pinned Pass-1 audio). Supports optional `assist_vae` (Sol-H3 VAE) to eliminate 4-frame brightness shimmer. |
+| **H3 VSR Decode + Resize** | Low-RAM fused RelayVSR Flash decoder + GPU `area` downscaler: resizes each decoded frame on GPU before streaming to host RAM, cutting `~18 GB` peak host RAM and ~25% decode+resize time on 15 s 1 MP → 1920 clips (100% pixel-identical to `VSRDecode + ImageScale`). |
 | **H3 Fast Tail Sampler** | Drop-in Pass-1 sampler: runs decision steps (`sigma >= 0.79`) as exact dense Euler, then finishes the tail in 4 second-order `dpmpp_2m_flow` steps (~20% faster, bit-identical layout/audio; pairs cleanly with `BlockSparseAttention sol-attn` at `start_percent = 0.76`). |
 | **H3 Relay Upscale (AnimeSR)** | Standalone AnimeSR upscaler (`models/animesr_v1.safetensors`, included) for 1.4×–2.1× anime upscaling. |
 | **H3 Relay Window Attention** | Temporal window attention with shared anchor frames for long clips on older ComfyUI builds without `sol-attn`. |

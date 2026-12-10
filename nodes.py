@@ -20,7 +20,7 @@ import torch.nn.functional as F
 import comfy.model_management as mm
 import comfy.patcher_extension
 
-from . import animesr, fast_tail, relay_finish
+from . import animesr, fast_tail, relay_finish, vsr_decode_resize
 
 log = logging.getLogger("H3RelayHires")
 MODELS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models")
@@ -464,3 +464,5 @@ NODE_CLASS_MAPPINGS.update(fast_tail.NODE_CLASS_MAPPINGS)
 NODE_DISPLAY_NAME_MAPPINGS.update(fast_tail.NODE_DISPLAY_NAME_MAPPINGS)
 NODE_CLASS_MAPPINGS.update(relay_finish.NODE_CLASS_MAPPINGS)
 NODE_DISPLAY_NAME_MAPPINGS.update(relay_finish.NODE_DISPLAY_NAME_MAPPINGS)
+NODE_CLASS_MAPPINGS.update(vsr_decode_resize.NODE_CLASS_MAPPINGS)
+NODE_DISPLAY_NAME_MAPPINGS.update(vsr_decode_resize.NODE_DISPLAY_NAME_MAPPINGS)
